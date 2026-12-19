@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 using DaCard.Server;
 using DaCard.Server.Storage;
+using Microsoft.Extensions.DependencyInjection;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Common;
@@ -12,7 +13,7 @@ using SPTarkov.Server.Core.Models.Spt.Tables;
 namespace Tushonka;
 
 [Injectable(TypePriority = OnLoadOrder.PostLoad+100)]
-public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterPacks boosters, TradersTable traders) : IOnLoad
+public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterPacks boosters, TradersTable traders, IServiceProvider services) : IOnLoad
 {
     public Task OnLoadAsync(CancellationToken cancellationToken)
     {
@@ -31,6 +32,7 @@ public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterP
         Assert(Get<List<(string,double)>>(native,"_packs").All(p=>!Settings.PackIds.Contains(p.Item1)),"Duplicate pack");
         Assert(Get<double>(ttc,"_cardPercent")==cfg.Loose,"Loose rate");
         Assert(pool.Pools.SelectMany(c=>c).All(id=>index.Cards[id].CollectionId==Catalog.Id),"Mixed pool");
+        ActivatorUtilities.CreateInstance<ScavProbe>(services).Run(pool,report);
         var rng=new Random(2612);
         var draws=Enumerable.Range(0,100000).Select(_=>index.Cards[pool.Pick(rng)!].Rarity).GroupBy(x=>x).ToDictionary(g=>g.Key,g=>g.Count());
         for(int i=0;i<7;i++)Assert(Math.Abs(draws.GetValueOrDefault(Settings.Tiers[i])/1000d-cfg.Rarities[i])<0.7,"Incorrect rarity weight");

@@ -82,6 +82,13 @@ p{color:var(--dim);margin-top:5px;font-size:14px;line-height:1.5}
 @media(max-width:760px){.bar{flex-wrap:wrap;padding:9px 0;gap:6px}.brand span{font-size:12px;padding-left:10px}.brand strong{font-size:28px}.status{order:3;flex:1 0 100%;font-size:12px}.action{font-size:13px;padding:8px 12px}.buttons{gap:6px}.menu svg{display:none}.menu button{padding:8px;font-size:13px}.menu{margin-bottom:14px}
 .box{padding:16px}.big{font-size:24px}.signal{padding:17px 0}.metric{padding:0 12px}.metric small{font-size:10px}.metric span{font-size:12px}.dual{display:block}.bins{grid-template-columns:repeat(2,1fr)}.packrow{grid-template-columns:1fr 1fr;gap:13px}.packrow>.flex{grid-column:span 2}.packrow img{height:80px}.packrow .value,.packrow .money{width:100%}.tier{grid-template-columns:minmax(100px,1fr) 85px 110px;gap:7px}.tier .value{width:100%}.tier .estimate{grid-column:1/-1}.tier .estimate:not(#prestige6)::before{content:"Prestige 3D · "}.tier .title{display:none}.foot{flex-wrap:wrap}.spread{gap:10px}.hero{margin-bottom:15px}h1{font-size:26px}h2{font-size:17px}.value{width:90px}}
 @media(max-width:440px){.page,.bar{width:94%}.brand{gap:3px}.brand strong{font-size:24px}.brand span{max-width:84px;font-size:11px}.signal .big{font-size:19px}.metric{padding:0 8px}.metric small{font-size:10px}.box{padding:13px}.tier{font-size:13px}.tier .flex{gap:5px}.dot{width:6px;height:6px}.bin{font-size:13px}.tier input{font-size:13px;padding-left:4px}.range{height:7px}.tier{grid-template-columns:minmax(73px,1fr) 73px 96px}}
+.scav .dual .line{padding:8px 0;border:0}
+.scav summary{cursor:pointer;color:var(--teal);font-weight:600;margin-top:16px}
+.scav .dual{margin:12px 0}
+.pockets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:17px 0 0}
+.pockets .value{width:100%;margin-top:5px}
+@media(max-width:1180px){.pockets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.pockets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body>
 <header><div class="bar"><div class="brand"><strong>TTC</strong><span>Tushonka Trading Cards<small>Server settings</small></span></div>
@@ -89,7 +96,7 @@ p{color:var(--dim);margin-top:5px;font-size:14px;line-height:1.5}
 <div class="buttons"><button class="action" id="undo" disabled>Discard</button><button class="action primary" id="save" disabled>Save changes</button></div></div></header>
 <div class="page"><aside><div class="kicker">Configuration</div><nav class="menu" id="menu"></nav>
 <div class="note"><b>Changes apply on restart</b><p>Save your changes, then restart the SPT server and reconnect the game.</p></div></aside>
-<main><div id="message" role="status"></div><div id="content"></div><footer class="foot"><span>TTC 1.0.0 &nbsp; / &nbsp; DaCard 2.1.0</span><button class="reset" id="reset" disabled>Restore all defaults</button></footer></main></div>
+<main><div id="message" role="status"></div><div id="content"></div><footer class="foot"><span>TTC 1.1.0 &nbsp; / &nbsp; DaCard 2.1.0</span><button class="reset" id="reset" disabled>Restore all defaults</button></footer></main></div>
 <script nonce="{{TOKEN}}">
 'use strict'
 const $=id=>document.getElementById(id)
@@ -124,11 +131,17 @@ function signal(items){
  return '<div class="signal"><svg viewBox="0 0 420 125" preserveAspectRatio="none">'+lines+'</svg>'+items+'</div>'
 }
 function raid(){
- return heading('Raid loot','Set the chances for Tushonka cards and packs in static containers. Other collections keep their own settings.')+
- signal(metric('Loose card','roll','per eligible container')+metric('Any pack','sealed','at least one booster')+metric('Any TTC pull','any','assuming enough room'))+
+ return heading('Raid loot','Set TTC drop chances for static containers and AI Scavs separately. Other collections keep their own settings.')+
+ signal(metric('Loose card','roll','per eligible container')+metric('Any pack','sealed','at least one booster')+metric('Any TTC pull','any','per container with room'))+
  '<div class="box"><div class="spread"><div><h2>Loose card chance</h2><p>One independent roll for a single TTC card.</p></div>'+field('loose','Loose card chance')+'</div><input class="range" id="rate" type="range" min="0" max="100" step="0.1" aria-label="Loose card slider" value="'+cfg.loose+'"><div class="tick"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>'+
- '<div class="box"><div class="spread"><div><h2>Eligible containers</h2><p id="selected"></p></div><button class="inline" id="every"></button></div><div class="bins">'+bins.map((name,i)=>'<label class="bin"><input type="checkbox" data-key="containers.'+i+'" '+(cfg.containers[i]?'checked':'')+'>'+name+'</label>').join('')+'</div><p class="caption">Cards and packs each need a free 1×1 slot. Dead Scavs are static loot bodies, not Scavs killed in raid.</p></div>'+
- '<div class="box spread"><div class="flex">'+[0,1,2,3,4].map(i=>'<img alt="" style="height:54px;margin-right:-19px;transform:rotate('+((i-2)*5)+'deg)" src="/pack'+i+'.png">').join('')+'<div style="margin-left:21px"><h3>Booster packs</h3><div class="muted" id="enabled"></div></div></div><button class="inline" data-tab="1">Edit rates →</button></div>'
+ '<div class="box"><div class="spread"><div><h2>Eligible containers</h2><p id="selected"></p></div><button class="inline" id="every"></button></div><div class="bins">'+bins.map((name,i)=>'<label class="bin"><input type="checkbox" data-key="containers.'+i+'" '+(cfg.containers[i]?'checked':'')+'>'+name+'</label>').join('')+'</div><p class="caption">Cards and packs each need a free 1×1 slot. Dead Scavs are bodies placed on the map. Scavs killed in raid have separate odds below.</p></div>'+
+ '<div class="box spread"><div class="flex">'+[0,1,2,3,4].map(i=>'<img alt="" style="height:54px;margin-right:-19px;transform:rotate('+((i-2)*5)+'deg)" src="/pack'+i+'.png">').join('')+'<div style="margin-left:21px"><h3>Booster packs</h3><div class="muted" id="enabled"></div></div></div><button class="inline" data-tab="1">Edit rates →</button></div>'+
+ '<div class="box scav"><div class="spread"><h2>Scav loot</h2><span class="tag" id="scavTotal"></span></div>'+
+ '<p>One roll per regular AI Scav or Scav sniper. TTC tries pockets first, then the tactical rig, then the backpack. Full inventories keep their loot.</p>'+
+ '<div class="dual">'+['Loose card','Any booster pack'].map((name,i)=>'<div class="spread line"><b>'+name+'</b>'+field('scavDrops.'+i,'Scav '+name+' chance')+'</div>').join('')+'</div>'+
+ '<div class="muted" id="scavSummary"></div>'+
+ '<details><summary>Booster split on Scavs <span id="mixTotal"></span></summary><p>Divide the booster chance among the five packs. Shares must total 100%. Container settings are separate.</p>'+
+ '<div class="pockets">'+names.map((name,i)=>'<div><small>'+name+'</small>'+field('scavPackMix.'+i,name+' share of Scav packs')+'<p class="muted" id="perScav'+i+'"></p></div>').join('')+'</div></details></div>'
 }
 function boosters(){
  return heading('Booster packs','Every pack rolls separately. The chances below apply to each eligible container. Prices are reference values in roubles.')+
@@ -176,9 +189,10 @@ function check(){
  if(!cfg.rarities.every(percent)||Math.abs(sum(cfg.rarities)-100)>1e-8)return 'Rarity & value · Chances must total 100%. Adjust the individual tiers.'
  if(sum(cfg.rarities.slice(4))<=0)return 'Rarity & value · Keep at least one Legendary or higher tier for Classified packs.'
  if(!cfg.prices.every(n=>valid(n,1,2000000,true))||!valid(cfg.prestigeMultiplier,1,20,true))return 'Rarity & value · Use whole prices of 1 to 2,000,000 ₽ and a multiplier of 1 to 20.'
- for(const [k,label] of Object.entries({art:'Alternate art',finishes:'Finishes',stickers:'Stickers',picture:'Illustration foil',foils:'Independent foils'})){
+ for(const [k,label] of Object.entries({scavDrops:'Scav loot',scavPackMix:'Scav pack shares',art:'Alternate art',finishes:'Finishes',stickers:'Stickers',picture:'Illustration foil',foils:'Independent foils'})){
  if(!cfg[k].every(percent))return label+' · Use a percentage between 0 and 100 with up to three decimals.'
- if(k!=='foils'&&sum(cfg[k])>100.00000001)return label+' · Total chance cannot exceed 100%.'
+   if(k==='scavPackMix'&&Math.abs(sum(cfg[k])-100)>1e-8)return 'Scav loot · Booster shares must total 100%.'
+   if(k!=='foils'&&sum(cfg[k])>100.00000001)return label+' · Total chance cannot exceed 100%.'
  }
  return ''
 }
@@ -194,6 +208,11 @@ function refresh(){
  const show=(id,x)=>$(id).textContent=x
  if(tab===0){
  const n=cfg.containers.filter(Boolean).length
+ const total=sum(cfg.scavDrops)
+ show('scavTotal',pct(total)+' per Scav')
+ show('scavSummary',total>100.00000001?'Lower the total to 100% or less.':total===0?'Scav drops are disabled.':pct(100-total)+' chance of no TTC item. Set either chance to 0 to disable that drop.')
+ show('mixTotal','· '+pct(sum(cfg.scavPackMix))+' / 100%')
+ cfg.scavPackMix.forEach((v,i)=>{const chance=v*cfg.scavDrops[1]/100;show('perScav'+i,(chance>0&&chance<0.001?'<0.001%':pct(chance))+' per Scav')})
  const miss=cfg.packs.reduce((acc,p)=>acc*(1-p.chance/100),1)
  show('roll',pct(n?+cfg.loose:0));show('sealed',pct(n?100*(1-miss):0));show('any',pct(n?100*(1-miss*(1-cfg.loose/100)):0))
  $('rate').value=cfg.loose;$('rate').style.setProperty('--pct',pct(cfg.loose||0))

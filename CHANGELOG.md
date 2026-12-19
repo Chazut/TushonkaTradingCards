@@ -1,3 +1,10 @@
+# 1.1.0 — Check the Scav's pockets
+
+- Regular AI Scavs and Scav snipers can carry one loose TTC card (5%) or one sealed booster (1%).
+- TTC tries the pockets first, then the tactical rig and backpack, without replacing existing loot.
+- Scav drops also work with the custom loot generator in Progressive Bot System (APBS).
+- Adjust both drop chances and the split between all five packs under **Raid loot → Scav loot** in the WebUI. Existing container odds stay the same.
+
 # 1.0.0 — Build your collection, set your own odds
 
 - Load all 300 Tactical and 300 Prestige editions, the binder and five booster packs at server startup.

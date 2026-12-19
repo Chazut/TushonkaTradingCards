@@ -8,6 +8,9 @@ internal record Pack(double Chance, int Price, bool ForSale);
 internal sealed record Settings
 {
     public double Loose { get; init; } = 3.7;
+    // One roll per AI Scav (loose card, any booster). Pack shares follow PackIds order.
+    public double[] ScavDrops { get; init; } = [5, 1];
+    public double[] ScavPackMix { get; init; } = [65, 25, 7, 2, 1];
     public bool[] Containers { get; init; } = [true, true, true, true, true, true, true];
     public double[] Rarities { get; init; } = [50, 29, 10, 5, 3, 2, 1];
     public int[] Prices { get; init; } = [5000, 15000, 40000, 100000, 250000, 500000];
@@ -49,6 +52,9 @@ internal sealed record Settings
         }
         Require(Percent(Loose), "Loose card chance must be between 0 and 100% with at most three decimals.");
         Require(Containers?.Length == Bins.Length, "Invalid container selection.");
+        Group(ScavDrops,2,"Scav loot");
+        Group(ScavPackMix,PackIds.Length,"Scav pack shares");
+        Require(Math.Abs(ScavPackMix.Sum()-100)<1e-8, "Scav pack shares must total 100%.");
         Group(Rarities,7,"Rarities");
         Require(Math.Abs(Rarities.Sum()-100)<1e-8, "Rarity chances must total 100%.");
         Require(Rarities.Skip(4).Sum() > 0, "Keep at least one Legendary or higher rarity available for Classified packs.");

@@ -35,10 +35,10 @@ TTC registers the collection at startup. **No DaCard Dashboard import is needed.
 
 With SPT running, open **`http://127.0.0.1:17864`** in a browser on the server computer. The server console prints the address. The WebUI is local to the host.
 
-![TTC WebUI showing independent drop chances, container selection and booster settings](media/TTC-WebUI.png)
+![TTC WebUI showing separate loot chances for static containers and AI Scavs](media/TTC-WebUI.png)
 
-- **Raid loot** sets the loose card chance and which containers can hold TTC cards and packs.
-- **Booster packs** sets each pack's drop rate, price and availability from Geek. See the chance of pulling at least one 3D card as you edit the rarity distribution.
+- **Raid loot** lets you select containers and set their loose card chance. Under **Scav loot**, you can set the chances of a loose card and a booster separately, then choose how often each pack appears on Scavs.
+- **Booster packs** sets each pack's container drop rate, price and availability from Geek. See the chance of pulling at least one 3D card as you edit the rarity distribution.
 - **Rarity & value** adjusts the seven rarity chances, six 2D base prices and the Prestige multiplier.
 - **Art & finishes** and **Foils & stickers** control how often the individual bonuses appear.
 
@@ -52,7 +52,25 @@ Back up your profile before removing TTC. If no other copy of the collection is 
 
 ### Loot & odds
 
-**Check jackets, drawers, duffle bags, safes, ground caches, buried barrel caches and static Dead Scavs.** Dead Scavs here are the bodies placed on the map. These rolls don't apply to enemies you kill.
+#### Scavs you kill
+
+**Check the pockets first, then the rig and backpack.** Each regular AI Scav and Scav sniper gets one roll when SPT generates their gear. By default, that's a **5% chance of a loose card**, a **1% chance of a sealed booster** and a **94% chance of neither**.
+
+TTC looks for a free **1×1 slot** in that order. If all three are full or missing, the Scav keeps the original loot. Moving on to the next slot doesn't give the Scav another roll. Player Scavs, PMCs, bosses, guards and event roles are excluded.
+
+| Pack | Share of Scav boosters | Chance per eligible Scav with room |
+| --- | ---: | ---: |
+| Field | 65% | 0.65% |
+| Supply | 25% | 0.25% |
+| Elite | 7% | 0.07% |
+| Black Ops | 2% | 0.02% |
+| Classified | 1% | 0.01% |
+
+You can change these odds under **Raid loot → Scav loot**. Set either drop chance to zero to disable it. The five booster shares must add up to 100%. The same settings apply if you use **Progressive Bot System (APBS)**.
+
+#### Static containers
+
+**Check jackets, drawers, duffle bags, safes, ground caches, buried barrel caches and static Dead Scavs.** The Dead Scavs setting only affects bodies already placed on the map.
 
 Each eligible container gets one loose TTC roll and one independent roll for each of the five packs. Every successful drop needs a free **1×1 slot**. A full container won't lose its existing loot to make room.
 
@@ -119,7 +137,7 @@ Trader settings and other mods can affect the final offer. **Check Geek's trade 
 
 ![The five TTC booster packs with card counts and minimum rarities](media/TTC-Boosters.gif)
 
-| Pack | Cards | Minimum per card | Reference value | Loot chance | At least one 3D |
+| Pack | Cards | Minimum per card | Reference value | Container chance | At least one 3D |
 | --- | ---: | --- | ---: | ---: | ---: |
 | Field | 3 | Common | 130,000 ₽ | 5% | 2.97% |
 | Supply | 5 | Common | 205,000 ₽ | 2% | 4.90% |

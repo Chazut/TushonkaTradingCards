@@ -21,7 +21,7 @@ public record Metadata : IModMetadata
     public string Name { get; init; } = "Tushonka Trading Cards";
     public string Author { get; init; } = "Chazut";
     public List<string>? Contributors { get; init; }
-    public SemanticVersioning.Version Version { get; init; } = new("1.0.0");
+    public SemanticVersioning.Version Version { get; init; } = new("1.1.0");
     public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.5");
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } =
@@ -113,7 +113,8 @@ internal sealed class TtcLoot : AbstractPatch
             index.Cards.Values.Where(c=>(c.CollectionId==Catalog.Id)==mine).Select(c=>(c.Id,c.CollectionId,c.Rarity)),index.RaritiesOf);
         var other = Pool(false);
         var otherPacks = packs.Where(p=>!Settings.PackIds.Contains(p.Tpl)).ToList();
-        cardsField.SetValue(ttc,Pool(true));
+        var cardPool = Pool(true);
+        cardsField.SetValue(ttc,cardPool);
         packsField.SetValue(ttc,packs.Where(p=>Settings.PackIds.Contains(p.Tpl)).ToList());
         Field("_cardPercent").SetValue(ttc, options.Loose);
         Field("_containers").SetValue(ttc, Settings.Bins.Where((_,i)=>options.Containers[i]).Select(id=>new MongoId(id)).ToHashSet());
@@ -123,6 +124,8 @@ internal sealed class TtcLoot : AbstractPatch
         packsField.SetValue(native,otherPacks);
         _error = error;
         _place = place;
+        if (options.ScavDrops.Any(rate => rate > 0))
+            ScavLoot.Install(services, cardPool, options, error);
     }
 
     [PatchPostfix]

@@ -17,7 +17,11 @@ The mod mounts its catalog during DaCard's startup, after schema initialization 
 
 TTC separates its loose and booster pools from the global DaCard pool and calls DaCard's placement routine with its own rates and container selection. Other mods may still change available space. DaCard handles rendering, pack opening, the ledger and the Geek trader. The WebUI shows estimates based on Geek's server-side buying coefficient. The final in-game offer takes priority.
 
-The seven default container types, odds, price examples and pack guarantees are listed in [the Forge page](MODPAGE.md). The Forge media are distributed separately from this source repository.
+Regular AI Scavs and Scav snipers get a single additional roll after SPT fills their inventory. The default `scavDrops` values are 5% for a loose card and 1% for a sealed booster. The remaining 94% yields nothing. SPT tries pockets, tactical rig and backpack in order, preserving existing loot. The `scavPackMix` percentages split the booster chance among Field, Supply, Elite, Black Ops and Classified packs. Both settings are under **Raid loot → Scav loot** and work independently of container settings. Older settings files inherit these defaults.
+
+TTC also detects Progressive Bot System (APBS) when installed. APBS runs a separate loot generator for the roles it manages. TTC uses the same drop rules and SPT inventory checks on both paths.
+
+The seven default container types, Scav odds, price examples and pack guarantees are listed in [the Forge page](MODPAGE.md). The Forge media are distributed separately from this source repository.
 
 ## Updates and removal
 
@@ -47,4 +51,4 @@ Use an isolated SPT test copy with no live profiles.
 
 - Run `tests/verify.py PATH_TO_CHAZUT_TTC PORT` with Python 3 to check the default catalog, texture routes and Prestige prices against the local test server.
 - Run `node tests/ui.cjs` with Playwright available and `CHROME` pointing to Chrome. Use `--save` only in a test instance. It saves an alternate configuration for restart tests.
-- A build with `-p:IsolatedProbe=true -o artifacts/probe` exercises the real DaCard roller, pack opening draws and synthetic container placements. The probe writes `ttc-probe.txt` under the test server's working directory. Never ship this build.
+- A build with `-p:IsolatedProbe=true -o artifacts/probe` exercises the real DaCard roller, pack draws, container placement, Scav loot generation and full inventory handling. The probe writes `ttc-probe.txt` under the test server's working directory. Never ship this build.
