@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tushonka Trading Cards · Server settings</title>
+<style>
+:root{color-scheme:dark;--base:#0a1014;--panel:#111a20;--high:#19262e;--line:#26343d;--teal:#57e7d2;--text:#f0f5f6;--dim:#a1b3bd;--muted:#89a0aa;--gold:#ffbf62;--red:#ff917a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--text);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}button{background:none;border:0}button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+input[type=number]{background:#0b1318;border:1px solid #334550;border-radius:6px;padding:8px 11px;width:100%;text-align:right;font-size:15px;font-weight:600;appearance:textfield;font-variant-numeric:tabular-nums}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+input:invalid,.bad input{border-color:var(--red)}
+[hidden]{display:none!important}
+header{background:#0e161b;border-bottom:1px solid var(--line);position:sticky;z-index:5;top:0}
+.bar,.page{width:min(1240px,94%);margin:auto}
+.bar,.flex,.spread,.brand,.status,.stat,.switch,.menu button,.pill,.buttons{display:flex;align-items:center;gap:12px}
+.bar,.spread{justify-content:space-between}
+.bar{min-height:82px;padding:14px 0}
+.brand strong{font:italic 1000 37px/1 "Arial Black","Segoe UI",sans-serif;letter-spacing:-3px;transform:skew(-6deg);padding-right:7px;color:var(--teal)}
+.brand span{border-left:1px solid #35444d;padding-left:17px;font-size:16px;line-height:1.28;font-weight:700}
+.brand small{display:block;color:var(--dim);font-size:12px;font-weight:400;margin-top:3px}
+.status{color:var(--dim);font-size:13px;gap:7px}
+.status:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--teal)}
+.status.dirty:before{background:var(--gold)}.status.err:before{background:var(--red)}
+.action{padding:10px 17px;border-radius:7px;font-size:14px;font-weight:650;transition:background .15s;border:1px solid #34454e}
+.action:hover:enabled{background:#20323a}.primary{background:var(--teal);color:#08211d;border-color:transparent}.primary:hover:enabled{background:#88f5e1}.primary:disabled{background:#263b3d;color:#abc8c5}
+.page{display:grid;grid-template-columns:212px minmax(0,1fr);gap:38px;align-items:start;padding:36px 0 42px}
+aside{position:sticky;top:119px}
+.kicker,.metric small,.packrow small{font:600 11px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted)}
+aside .kicker{padding:0 12px}.menu{margin:14px 0 23px;display:grid;gap:6px}
+.menu button{color:var(--dim);text-align:left;border-radius:7px;width:100%;padding:12px 13px;font-size:14px;font-weight:550;white-space:nowrap}
+.menu svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.menu button:hover{background:#172229;color:#fff}.menu button[aria-current=true]{background:#12322f;color:var(--teal)}
+.note{font-size:13px;color:var(--muted);padding:18px 12px;border-top:1px solid var(--line)}
+.note b{font-weight:600;color:var(--dim)}
+.reset{padding:8px 12px;color:var(--dim);font-size:13px;text-align:left}.reset:hover{color:var(--teal)}
+h1,h2,h3,p{margin:0}h1{font-size:31px;letter-spacing:-1px;line-height:1.2;font-weight:650}h2{font-size:19px;letter-spacing:-.3px;font-weight:640}h3{font-size:16px;font-weight:600}
+p{color:var(--dim);margin-top:5px;font-size:14px;line-height:1.5}
+.hero{margin-bottom:24px}.hero p{font-size:15px}.hero .kicker{color:var(--teal);margin-bottom:8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:22px 24px;margin-top:16px}
+.big{font-size:32px;font-weight:650;letter-spacing:-.8px;line-height:1.24}
+.gold{color:var(--gold)}.teal{color:var(--teal)}
+.muted,small{color:var(--dim)}.muted{font-size:13px}
+.signal{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #2c4144;background:linear-gradient(112deg,#12312f,#122127 60%,#122029);position:relative;overflow:hidden;padding:22px 0;border-radius:11px}
+.signal svg{position:absolute;right:0;top:0;height:100%;width:48%;opacity:.23;pointer-events:none}
+.metric{z-index:1;padding:0 24px}.metric+.metric{border-left:1px solid #2b4446}
+.metric small{display:block;color:#a6c1bf;font-weight:500;letter-spacing:1px;margin-bottom:6px}
+.metric .big{font-variant-numeric:tabular-nums}
+.metric span{display:block;color:#adbec4;font-size:13px;margin-top:3px}
+.value{position:relative;display:block;width:100px;flex-shrink:0}.value i{position:absolute;top:50%;right:10px;transform:translateY(-50%);color:var(--muted);font:14px "Segoe UI",sans-serif;pointer-events:none}
+.value input{padding-right:28px}.money{width:130px}
+.range{width:100%;margin:16px 0 0;height:6px;appearance:none;border-radius:10px;cursor:pointer;background:linear-gradient(to right,var(--teal) 0%,var(--teal) var(--pct),#32434b var(--pct))}
+.range::-webkit-slider-thumb{appearance:none;background:var(--teal);width:16px;height:16px;border:3px solid #163b36;border-radius:100%}
+.tick{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font:12px Consolas,monospace}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:18px}
+.bin{display:flex;align-items:center;gap:9px;min-height:48px;color:var(--dim);font-size:14px;border:1px solid var(--line);border-radius:7px;padding:11px;cursor:pointer;background:#10181e;line-height:1.25}
+.bin:has(:checked){background:#152c2c;color:#d9edea;border-color:#264c48}
+.bin input{width:16px;height:16px;margin:0;accent-color:var(--teal);cursor:pointer}
+.inline{font-size:13px;color:var(--teal);font-weight:600;padding:5px}
+.caption{margin-top:13px;font-size:13px;color:var(--muted)}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--muted)}
+.packrow{display:grid;grid-template-columns:minmax(205px,1.3fr) 100px 130px 88px 110px;gap:16px;align-items:center}
+.packrow div.flex{gap:16px}.packrow img{height:104px;width:auto;border-radius:4px;box-shadow:0 5px 12px #05090b80}
+.packrow .muted{margin-top:5px;line-height:1.4}.packrow small{display:block;font:12px "Segoe UI";letter-spacing:0;text-transform:none;margin-bottom:6px}
+.packrow .big{font-size:22px;color:var(--teal)}
+.switch input{cursor:pointer;margin:0;appearance:none;border:1px solid #3b525a;border-radius:19px;background:#23333a;width:39px;height:22px}
+.switch input:before{content:"";display:block;width:14px;height:14px;background:#b4c6ce;border-radius:50%;margin:3px;transition:transform .15s}.switch input:checked{background:#1b7569;border-color:var(--teal)}.switch input:checked:before{transform:translateX(17px);background:#affff2}
+.tier{display:grid;grid-template-columns:minmax(100px,1fr) 100px 130px 145px;gap:20px;align-items:center}
+.line,.tier{padding:12px 0;border-bottom:1px solid var(--line)}.tier:last-child,.line:last-child{border:0;padding-bottom:0}
+.tier small{font-size:13px}.dot{width:9px;height:9px;border-radius:50%}
+.stripe{height:10px;border-radius:6px;margin:16px 0;overflow:hidden;display:flex;gap:1px}.stripe i{display:block}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tag{background:#1b3435;color:#92e7d9;font:13px Consolas,monospace;padding:4px 8px;border-radius:5px}
+.line .muted{margin-top:2px}.line .value{width:92px}
+#message{font-size:14px;color:#ffd9ac;background:#31271c;padding:12px 16px;border:1px solid #6c5133;border-radius:7px;margin-bottom:18px}
+#message.error{background:#352222;border-color:#754a41;color:#ffb6a8}
+#message.ok{background:#132f2b;color:#9ae9d9;border-color:#2b6157}
+#message:empty{display:none}
+@media(max-width:1180px){.page{grid-template-columns:180px minmax(0,1fr);gap:24px}.packrow{gap:12px;grid-template-columns:minmax(180px,1fr) 92px 126px 69px 100px}.packrow .value{width:100%}.bins{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.page{display:block;padding-top:16px}aside{position:static}aside .kicker,.note{display:none}.menu{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 23px}.menu button{width:auto;padding:9px 10px}.bar{min-height:70px}.brand small{display:none}.brand span{font-size:14px}.reset{font-size:12px}.packrow{grid-template-columns:minmax(190px,1fr) 98px 126px 72px 100px}}
+@media(max-width:760px){.bar{flex-wrap:wrap;padding:9px 0;gap:6px}.brand span{font-size:12px;padding-left:10px}.brand strong{font-size:28px}.status{order:3;flex:1 0 100%;font-size:12px}.action{font-size:13px;padding:8px 12px}.buttons{gap:6px}.menu svg{display:none}.menu button{padding:8px;font-size:13px}.menu{margin-bottom:14px}
+.box{padding:16px}.big{font-size:24px}.signal{padding:17px 0}.metric{padding:0 12px}.metric small{font-size:10px}.metric span{font-size:12px}.dual{display:block}.bins{grid-template-columns:repeat(2,1fr)}.packrow{grid-template-columns:1fr 1fr;gap:13px}.packrow>.flex{grid-column:span 2}.packrow img{height:80px}.packrow .value,.packrow .money{width:100%}.tier{grid-template-columns:minmax(100px,1fr) 85px 110px;gap:7px}.tier .value{width:100%}.tier .estimate{grid-column:1/-1}.tier .estimate:not(#prestige6)::before{content:"Prestige 3D · "}.tier .title{display:none}.foot{flex-wrap:wrap}.spread{gap:10px}.hero{margin-bottom:15px}h1{font-size:26px}h2{font-size:17px}.value{width:90px}}
+@media(max-width:440px){.page,.bar{width:94%}.brand{gap:3px}.brand strong{font-size:24px}.brand span{max-width:84px;font-size:11px}.signal .big{font-size:19px}.metric{padding:0 8px}.metric small{font-size:10px}.box{padding:13px}.tier{font-size:13px}.tier .flex{gap:5px}.dot{width:6px;height:6px}.bin{font-size:13px}.tier input{font-size:13px;padding-left:4px}.range{height:7px}.tier{grid-template-columns:minmax(73px,1fr) 73px 96px}}
+</style></head>
+<body>
+<header><div class="bar"><div class="brand"><strong>TTC</strong><span>Tushonka Trading Cards<small>Server settings</small></span></div>
+<div class="status" id="status" aria-live="polite">Connecting...</div>
+<div class="buttons"><button class="action" id="undo" disabled>Discard</button><button class="action primary" id="save" disabled>Save changes</button></div></div></header>
+<div class="page"><aside><div class="kicker">Configuration</div><nav class="menu" id="menu"></nav>
+<div class="note"><b>Changes apply on restart</b><p>Save your changes, then restart the SPT server and reconnect the game.</p></div></aside>
+<main><div id="message" role="status"></div><div id="content"></div><footer class="foot"><span>TTC 1.0.0 &nbsp; / &nbsp; DaCard 2.1.0</span><button class="reset" id="reset" disabled>Restore all defaults</button></footer></main></div>
+<script nonce="{{TOKEN}}">
+'use strict'
+const $=id=>document.getElementById(id)
+const labels=['Common','Uncommon','Rare','Epic','Legendary','Secret','Prestige 3D']
+const colors=['#b8bcc4','#4fd65a','#599dff','#bc77ff','#ffb32e','#ff5856','#8fe6ff']
+const bins=['Jackets','Drawers','Duffle bags','Dead Scavs','Safes','Ground caches','Buried barrel caches']
+const names=['Field','Supply','Elite','Black Ops','Classified'],min=[0,0,2,3,4],counts=[3,5,3,3,3]
+const groups=[
+ ['Raid loot','M4 8h16v12H4z M3 4h18v4H3z M9 12h6'],
+ ['Booster packs','M5 3h14v18H5z M5 6h14M5 18h14M12 9l2 3-2 3-2-3z'],
+ ['Rarity & value','M3 9l5-6h8l5 6-9 12z M3 9h18M8 3l4 6 4-6M12 9v12'],
+ ['Art & finishes','M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M16 7v2h2V7z'],
+ ['Foils & stickers','M10 3L8 9l-6 2 6 2 2 7 2-7 6-2-6-2z M19 2v5M16.5 4.5h5M19 16v5M16.5 18.5h5']
+]
+let server,cfg,tab=0,busy=false,success=''
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const round=x=>Math.round(x*1000)/1000
+const pct=x=>round(x)+'%'
+const money=x=>Math.round(x).toLocaleString('en-US')+' ₽'
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+const find=k=>k.split('.').reduce((o,i)=>o[i],cfg)
+function set(k,v){const path=k.split('.'),key=path.pop();path.reduce((o,i)=>o[i],cfg)[key]=v}
+function heading(t,d){return '<div class="hero"><div class="kicker">Collection / 0'+(tab+1)+'</div><h1>'+t+'</h1><p>'+d+'</p></div>'}
+function field(key,label,max=100,unit='%',min=0){
+ return '<label class="value '+(unit==='₽'?'money':'')+'"><input type="number" aria-label="'+label+'" data-key="'+key+'" min="'+min+'" max="'+max+'" step="'+(unit==='%'?'0.001':'1')+'" value="'+(find(key)??'')+'"><i>'+unit+'</i></label>'
+}
+function toggle(k,label){return '<label class="switch"><input type="checkbox" aria-label="'+label+'" data-key="'+k+'" '+(find(k)?'checked':'')+'></label>'}
+function metric(t,id,caption){return '<div class="metric"><small>'+t+'</small><div class="big" id="'+id+'"></div><span>'+caption+'</span></div>'}
+function signal(items){
+ let lines=''
+ for(let i=0;i<18;i++)lines+='<path d="M'+(45+i*13)+' -5 q-11 38 62 45 t62 43 t32 60" fill="none" stroke="#52b8b1"/>'
+ return '<div class="signal"><svg viewBox="0 0 420 125" preserveAspectRatio="none">'+lines+'</svg>'+items+'</div>'
+}
+function raid(){
+ return heading('Raid loot','Set the chances for Tushonka cards and packs in static containers. Other collections keep their own settings.')+
+ signal(metric('Loose card','roll','per eligible container')+metric('Any pack','sealed','at least one booster')+metric('Any TTC pull','any','assuming enough room'))+
+ '<div class="box"><div class="spread"><div><h2>Loose card chance</h2><p>One independent roll for a single TTC card.</p></div>'+field('loose','Loose card chance')+'</div><input class="range" id="rate" type="range" min="0" max="100" step="0.1" aria-label="Loose card slider" value="'+cfg.loose+'"><div class="tick"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>'+
+ '<div class="box"><div class="spread"><div><h2>Eligible containers</h2><p id="selected"></p></div><button class="inline" id="every"></button></div><div class="bins">'+bins.map((name,i)=>'<label class="bin"><input type="checkbox" data-key="containers.'+i+'" '+(cfg.containers[i]?'checked':'')+'>'+name+'</label>').join('')+'</div><p class="caption">Cards and packs each need a free 1×1 slot. Dead Scavs are static loot bodies, not Scavs killed in raid.</p></div>'+
+ '<div class="box spread"><div class="flex">'+[0,1,2,3,4].map(i=>'<img alt="" style="height:54px;margin-right:-19px;transform:rotate('+((i-2)*5)+'deg)" src="/pack'+i+'.png">').join('')+'<div style="margin-left:21px"><h3>Booster packs</h3><div class="muted" id="enabled"></div></div></div><button class="inline" data-tab="1">Edit rates →</button></div>'
+}
+function boosters(){
+ return heading('Booster packs','Every pack rolls separately. The chances below apply to each eligible container. Prices are reference values in roubles.')+
+ names.map((name,i)=>{
+  const k='packs.'+i+'.'
+  return '<div class="box packrow"><div class="flex"><img alt="'+name+' Pack" src="/pack'+i+'.png"><div><h3>'+name+' Pack</h3><div class="muted">'+counts[i]+' cards<br>'+labels[min[i]]+' or better</div></div></div>'+
+   '<div><small>Loot chance</small>'+field(k+'chance',name+' loot chance')+'</div><div><small>Pack price</small>'+field(k+'price',name+' price',50000000,'₽',1)+'</div><div><small>Geek sells</small>'+toggle(k+'forSale',name+' sold by Geek')+'</div><div><small>3D per pack</small><div class="big" id="odds'+i+'"></div></div></div>'
+ }).join('')+'<p class="caption">3D per pack is the chance of at least one Prestige pull. The calculation uses your rarity weights and the minimum rarity of each pack.</p>'
+}
+function rarities(){
+ return heading('Rarity & value','Set the distribution for a TTC draw with all tiers available. Pack minimums automatically narrow the pool.')+
+ '<div class="box"><div class="spread"><h2>Rarity distribution</h2><span class="tag" id="total"></span></div><div class="stripe" id="stripe"></div>'+
+ '<div class="tier"><small>Rarity</small><small>Chance</small><small>Base value</small><small class="title">Prestige value</small></div>'+
+ labels.map((label,i)=>'<div class="tier"><div class="flex"><i class="dot" style="background:'+colors[i]+'"></i>'+label+'</div>'+field('rarities.'+i,label+' chance')+(i<6?field('prices.'+i,label+' price',2000000,'₽',1):field('prestigeMultiplier','Prestige multiplier',20,'×',1))+'<span class="estimate muted" id="prestige'+i+'"></span></div>').join('')+
+ '<p class="caption">The six base values apply to Tactical 2D. Each Prestige edition uses the value of its own 2D card times the multiplier.</p></div>'+
+ '<div class="box"><h2>Selling to Geek</h2><p>The base value is the starting point. Add the rolled bonuses, then apply Geek\'s buy rate. The actual offer can vary with trader settings and other mods.</p><p id="sale"></p></div>'
+}
+function panel(key,title,desc,options,extra='Standard'){
+ return '<div class="box"><h2>'+title+'</h2><p>'+desc+'</p>'+options.map(([label,info],i)=>'<div class="spread line"><div><b>'+label+'</b><div class="muted">'+info+'</div></div>'+field(key+'.'+i,label+' chance')+'</div>').join('')+(extra?'<div class="spread line"><span class="muted">'+extra+'</span><span id="'+key+'rest" class="tag"></span></div>':'')+'</div>'
+}
+function art(){
+ return heading('Art & finishes','Tactical 2D rolls one art style and one finish separately. Each series has its own pair of alternate illustrations.')+
+ '<div class="dual">'+panel('art','Alternate art','Both styles add 50% to the base value.',[['First alternate','AK-74N · Arsenal Blueprint'],['Second alternate','AK-74N · Wartime Print']],'Original art')+
+ panel('finishes','Card finish','Only one finish can appear on a copy.',[['Spot Varnish','+25% · Selective reflections'],['Series finish','+50% · Unique to each series'],['Rarity Glow','+100% · Light in the rarity color']],'No special finish')+'</div>'+
+ signal(metric('Any alternate','alt','of Tactical cards')+metric('Special finish','fin','of Tactical cards')+metric('Both together','both','art and finish'))+
+ '<p class="caption">Prestige 3D uses the original artwork. It can still roll a sticker and foils.</p>'
+}
+function details(){
+ return heading('Foils & stickers','Percentages for each sticker and each illustration effect are absolute chances per eligible card.')+
+ '<div class="dual">'+panel('picture','Illustration foil','Tactical 2D only. One effect per illustration.',[['Detail','Small highlights'],['Outline','A rim of light around the subject'],['Full subject','The entire subject catches the light']],'Plain illustration')+
+ panel('stickers','Collector sticker','One numbered sticker at most, in either edition.',[['Archive','+25% of base value'],['Inspection','+50% of base value'],['TTC Monogram','+100% of base value']],'No sticker')+'</div>'+
+ panel('foils','Independent foil rolls','Each successful roll picks a random pattern. These chances do not have to add up to 100%.',[
+ ['Lettering','All text and the card number together'],['Topography','Contour lines and extraction route'],['Sticker foil','Only rolls when a sticker is present'],['3D illustration','Covers the full Prestige picture']],'')
+}
+function render(){
+ $('menu').innerHTML=groups.map(([name,icon],i)=>'<button data-tab="'+i+'" aria-current="'+(tab===i)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'+name+'</button>').join('')
+ $('content').innerHTML=[raid,boosters,rarities,art,details][tab]()
+ refresh()
+}
+function check(){
+ const valid=(n,min,max,integer=false)=>Number.isFinite(n)&&n>=min&&n<=max&&(integer?Number.isInteger(n):Math.abs(n-round(n))<1e-8)
+ const percent=n=>valid(n,0,100)
+ if(!percent(cfg.loose))return 'Raid loot · Enter a percentage between 0 and 100 with up to three decimals.'
+ if(!cfg.packs.every(p=>percent(p.chance)&&valid(p.price,1,50000000,true)))return 'Booster packs · Check each chance and price. Prices must be 1 to 50,000,000 ₽.'
+ if(!cfg.rarities.every(percent)||Math.abs(sum(cfg.rarities)-100)>1e-8)return 'Rarity & value · Chances must total 100%. Adjust the individual tiers.'
+ if(sum(cfg.rarities.slice(4))<=0)return 'Rarity & value · Keep at least one Legendary or higher tier for Classified packs.'
+ if(!cfg.prices.every(n=>valid(n,1,2000000,true))||!valid(cfg.prestigeMultiplier,1,20,true))return 'Rarity & value · Use whole prices of 1 to 2,000,000 ₽ and a multiplier of 1 to 20.'
+ for(const [k,label] of Object.entries({art:'Alternate art',finishes:'Finishes',stickers:'Stickers',picture:'Illustration foil',foils:'Independent foils'})){
+ if(!cfg[k].every(percent))return label+' · Use a percentage between 0 and 100 with up to three decimals.'
+ if(k!=='foils'&&sum(cfg[k])>100.00000001)return label+' · Total chance cannot exceed 100%.'
+ }
+ return ''
+}
+function refresh(){
+ const invalid=check(),dirty=!same(cfg,server.saved),restart=!same(server.saved,server.active)
+ $('status').textContent=invalid?'Check settings':dirty?'Unsaved changes':restart?'Restart required':'Settings active'
+ $('status').className='status'+(invalid?' err':dirty||restart?' dirty':'')
+ $('save').disabled=busy||!dirty||!!invalid;$('undo').disabled=busy||!dirty
+ $('reset').disabled=busy
+ const msg=invalid||success||server.warning||(restart?'Saved. Restart SPT and reconnect the game to apply changes.':'')
+ $('message').textContent=msg
+ $('message').className=invalid?'error':success.startsWith('Saved')?'ok':''
+ const show=(id,x)=>$(id).textContent=x
+ if(tab===0){
+ const n=cfg.containers.filter(Boolean).length
+ const miss=cfg.packs.reduce((acc,p)=>acc*(1-p.chance/100),1)
+ show('roll',pct(n?+cfg.loose:0));show('sealed',pct(n?100*(1-miss):0));show('any',pct(n?100*(1-miss*(1-cfg.loose/100)):0))
+ $('rate').value=cfg.loose;$('rate').style.setProperty('--pct',pct(cfg.loose||0))
+ show('selected',n?n+' of 7 types enabled for both cards and boosters.':'All TTC container drops are disabled.')
+ show('every',n===7?'Clear all':'Select all')
+ show('enabled',cfg.packs.filter(p=>p.chance>0).length+' of 5 loot rates active')
+ }else if(tab===1){
+ for(let i=0;i<5;i++){const weight=sum(cfg.rarities.slice(min[i]));show('odds'+i,weight>0?pct(100*(1-(1-cfg.rarities[6]/weight)**counts[i])):'—')}
+ }else if(tab===2){
+ show('total',pct(sum(cfg.rarities))+' / 100%')
+ $('stripe').innerHTML=cfg.rarities.map((n,i)=>'<i style="width:'+Math.max(+n,0)+'%;background:'+colors[i]+'"></i>').join('')
+ cfg.prices.forEach((v,i)=>show('prestige'+i,money(v*cfg.prestigeMultiplier)))
+ show('prestige6','2D base × '+(cfg.prestigeMultiplier||0))
+ const rate=server.buyRate
+ show('sale',rate==null?'Check the in-game trader screen for your current offer.':'At a '+pct(rate)+' buy rate, a plain Common would sell for about '+money(cfg.prices[0]*rate/100)+'. With a TTC Monogram it would sell for about '+money(cfg.prices[0]*rate/50)+'.')
+ }else{
+ for(const k of tab===3?['art','finishes']:['picture','stickers'])show(k+'rest',pct(100-sum(cfg[k])))
+ if(tab===3){show('alt',pct(sum(cfg.art)));show('fin',pct(sum(cfg.finishes)));show('both',pct(sum(cfg.art)*sum(cfg.finishes)/100))}
+ }
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-tab]')
+ if(target&&server){tab=Number(target.dataset.tab);render();window.scrollTo(0,0)}
+ if(e.target.id==='every'){const on=!cfg.containers.every(Boolean);cfg.containers.fill(on);success='';render()}
+})
+$('content').addEventListener('input',e=>{
+ const el=e.target
+ if(el.id==='rate'){cfg.loose=Number(el.value);document.querySelector('[data-key="loose"]').value=cfg.loose}
+ else if(el.dataset.key)set(el.dataset.key,el.type==='checkbox'?el.checked:el.value===''?null:Number(el.value))
+ else return
+ success='';refresh()
+})
+$('reset').onclick=()=>{if(server){cfg=structuredClone(server.defaults);success='Defaults loaded. Save to apply them on the next restart.';render()}}
+$('undo').onclick=()=>{cfg=structuredClone(server.saved);success='';render()}
+$('save').onclick=async()=>{
+ if(!server||busy||check())return
+ busy=true;refresh()
+ try{
+ const r=await fetch('/settings',{method:'PUT',headers:{'Content-Type':'application/json','X-TTC-Key':'{{TOKEN}}'},body:JSON.stringify({revision:server.revision,settings:cfg})})
+ if(!r.ok){const err=await r.json();throw new Error(typeof err==='string'?err:err.detail||'Could not save settings.')}
+ server=await r.json()
+ success=same(server.saved,server.active)?'Saved. These settings are already active.':'Saved. Restart the SPT server and reconnect the game to apply changes.'
+ }catch(err){success=err.message+' Reload the page if the server restarted.'}
+ finally{busy=false;refresh()}
+}
+window.addEventListener('beforeunload',event=>{if(server&&!same(cfg,server.saved)){event.preventDefault();event.returnValue=''}})
+fetch('/settings').then(r=>r.json()).then(data=>{server=data;cfg=structuredClone(server.saved);render()}).catch(()=>{$('status').textContent='Offline';$('message').textContent='Unable to load settings. Check the SPT server and refresh this page.'})
+</script></body></html>

@@ -1,0 +1,9 @@
+artifacts/
+bin/
+obj/
+*.user
+*.zip
+*.dll
+settings.json
+.vs/
+__pycache__/

@@ -1,0 +1,1 @@
+Collect 300 cards across 20 series, hunt rare Prestige 3D editions and tune loot, odds and prices in the TTC WebUI. Requires DaCard 2.1.0.

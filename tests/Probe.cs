@@ -1,0 +1,85 @@
+// Isolated SPT integration probe. Never compiled by a normal release build.
+using System.Reflection;
+using System.Text.Json;
+using DaCard.Server;
+using DaCard.Server.Storage;
+using SPTarkov.DI.Annotations;
+using SPTarkov.Server.Core.DI;
+using SPTarkov.Server.Core.Models.Common;
+using SPTarkov.Server.Core.Models.Eft.Common;
+using SPTarkov.Server.Core.Models.Spt.Tables;
+
+namespace Tushonka;
+
+[Injectable(TypePriority = OnLoadOrder.PostLoad+100)]
+public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterPacks boosters, TradersTable traders) : IOnLoad
+{
+    public Task OnLoadAsync(CancellationToken cancellationToken)
+    {
+        static void Assert(bool condition,string message)
+        {
+            if(!condition) throw new InvalidDataException(message);
+        }
+        var report=new List<string>();
+        var cfg=MountCollection.Config.Active;
+        var flags=BindingFlags.NonPublic|BindingFlags.Instance;
+        var place=(Delegate)typeof(TtcLoot).GetField("_place",BindingFlags.NonPublic|BindingFlags.Static)!.GetValue(null)!;
+        var ttc=(CardLoot)place.Target!;
+        T Get<T>(CardLoot obj,string name)=>(T)typeof(CardLoot).GetField(name,flags)!.GetValue(obj)!;
+        var pool=Get<RarityRoller>(ttc,"_cards");
+        Assert(Get<RarityRoller>(native,"_cards").Pools.SelectMany(c=>c).All(id=>index.Cards[id].CollectionId!=Catalog.Id),"Double roll");
+        Assert(Get<List<(string,double)>>(native,"_packs").All(p=>!Settings.PackIds.Contains(p.Item1)),"Duplicate pack");
+        Assert(Get<double>(ttc,"_cardPercent")==cfg.Loose,"Loose rate");
+        Assert(pool.Pools.SelectMany(c=>c).All(id=>index.Cards[id].CollectionId==Catalog.Id),"Mixed pool");
+        var rng=new Random(2612);
+        var draws=Enumerable.Range(0,100000).Select(_=>index.Cards[pool.Pick(rng)!].Rarity).GroupBy(x=>x).ToDictionary(g=>g.Key,g=>g.Count());
+        for(int i=0;i<7;i++)Assert(Math.Abs(draws.GetValueOrDefault(Settings.Tiers[i])/1000d-cfg.Rarities[i])<0.7,"Incorrect rarity weight");
+        report.Add(JsonSerializer.Serialize(draws));
+        var ak=index.Layers["e0c868ea8de03720cdf3e4d2"];
+        var count=new Dictionary<string,int>();
+        for(int i=0;i<20000;i++)
+        {
+            var stamp=copies.Roll("e0c868ea8de03720cdf3e4d2");
+            foreach(var key in stamp.Layers) count[key]=count.GetValueOrDefault(key)+1;
+            foreach(var key in stamp.Foils.Keys) count["foil"+key]=count.GetValueOrDefault("foil"+key)+1;
+        }
+        foreach(var layer in ak)
+        {
+            if(layer.Group!=null)
+            {
+                var parent=ak.Single(p=>p.Id==layer.Group);
+                var rate=parent.Chance*layer.Chance/Math.Max(.000001,ak.Where(l=>l.Group==layer.Group).Sum(l=>l.Chance));
+                Assert(Math.Abs(count.GetValueOrDefault(layer.Id)/200d-rate)<2.5,"Incorrect variant rate");
+            }
+        }
+        report.Add("20000 real card rolls passed");
+        var packs=(Dictionary<MongoId,(PackRow Pack,RarityRoller Pool)>)typeof(BoosterPacks).GetField("_packs",flags)!.GetValue(boosters)!;
+        var roll=typeof(BoosterPacks).GetMethod("Roll",flags)!;
+        var odds=cfg.Rarities[6]/cfg.Rarities.Skip(4).Sum();
+        int hits=0;
+        var top=packs[new MongoId(Settings.PackIds[4])];
+        for(int i=0;i<10000;i++)
+        {
+            var cards=(List<string>)roll.Invoke(boosters,[top.Pack,top.Pool])!;
+            Assert(cards.Count==3&&cards.All(id=>index.Cards[id].RarityRank>=4),"Classified guarantee");
+            if(cards.Any(id=>index.Cards[id].RarityRank==6))hits++;
+        }
+        report.Add($"Classified {hits}/10000 packs include 3D");
+        Assert(Math.Abs(hits/10000d-(1-Math.Pow(1-odds,3)))<.03,"Classified odds");
+        for(int i=0;i<Settings.Bins.Length;i++)
+        {
+            var test=Enumerable.Range(0,2000).Select(_=>{
+                var root=new MongoId();
+                return new SpawnpointTemplate{ Root=root.ToString(),Items=[new SptLootItem{Id=root,Template=new MongoId(Settings.Bins[i])}] };
+            }).ToList();
+            TtcLoot.Postfix("TTC-check",test);
+            var results=test.SelectMany(o=>o.Items!.Skip(1)).ToList();
+            int loose=results.Count(i=>index.CardsOfTemplate.ContainsKey(i.Template.ToString()));
+            report.Add($"{Settings.Bins[i]} {loose} cards / {results.Count-loose} packs in 2000");
+            Assert(cfg.Containers[i]?Math.Abs(loose/20d-cfg.Loose)<3:results.Count==0,"Container filtering or placement");
+        }
+        report.Add($"Geek coefficient {traders[GeekTrader.Id].Base.LoyaltyLevels!.First().BuyPriceCoefficient}");
+        File.WriteAllLines("ttc-probe.txt",report);
+        return Task.CompletedTask;
+    }
+}

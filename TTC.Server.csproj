@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tushonka</RootNamespace>
+    <AssemblyName>Tushonka.Server</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>Chazut</Authors>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RuntimeDir Condition="'$(RuntimeDir)'==''">C:\Games\SPT-4.1\SPT_Runtime</RuntimeDir>
+    <DaCardDir Condition="'$(DaCardDir)'==''">$(RuntimeDir)\user\mods\Guro-DaCard</DaCardDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup><Reference><Private>false</Private></Reference></ItemDefinitionGroup>
+  <ItemGroup>
+    <Compile Include="src/*.cs" />
+    <Compile Include="tests/Probe.cs" Condition="'$(IsolatedProbe)'=='true'" />
+    <EmbeddedResource Include="web/index.html" LogicalName="ttc.html" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="SPTarkov.Common" HintPath="$(RuntimeDir)\SPTarkov.Common.dll" />
+    <Reference Include="SPTarkov.DI" HintPath="$(RuntimeDir)\SPTarkov.DI.dll" />
+    <Reference Include="SPTarkov.Reflection" HintPath="$(RuntimeDir)\SPTarkov.Reflection.dll" />
+    <Reference Include="SPTarkov.Server.Core" HintPath="$(RuntimeDir)\SPTarkov.Server.Core.dll" />
+    <Reference Include="SemanticVersioning" HintPath="$(RuntimeDir)\SemanticVersioning.dll" />
+    <Reference Include="0Harmony" HintPath="$(RuntimeDir)\0Harmony.dll" />
+    <Reference Include="DaCard.Server" HintPath="$(DaCardDir)\DaCard.Server.dll" />
+    <Reference Include="Microsoft.Data.Sqlite" HintPath="$(DaCardDir)\Microsoft.Data.Sqlite.dll" />
+  </ItemGroup>
+</Project>
