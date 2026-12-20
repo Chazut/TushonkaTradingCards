@@ -54,7 +54,7 @@ internal sealed class ScavProbe(BotInventoryContainerService grids, BotGenerator
         var defaults = new Settings();
         var legacy = JsonSerializer.Deserialize<Settings>("""{"loose":4.25}""", Config.Json)!;
         legacy.Validate();
-        Check(legacy.Loose == 4.25 && legacy.ScavDrops.SequenceEqual(new double[]{5,1}), "legacy settings");
+        Check(legacy.Loose == 4.25 && legacy.ScavDrops.SequenceEqual(new double[]{7,3}), "legacy settings");
         foreach (var bad in new[] { defaults with { ScavDrops = [99,2] }, defaults with { ScavDrops = [-1,1] },
                      defaults with { ScavPackMix = [1,2,3,4,5] }, defaults with { ScavDrops = [1] } })
         {
@@ -119,7 +119,7 @@ internal sealed class ScavProbe(BotInventoryContainerService grids, BotGenerator
             }
             grids.ClearCache(id);
             report.Add("100000 Scav rolls (loose, then five pack types) " + string.Join(", ",counts));
-            Check(Math.Abs(counts[0]-5000)<350 && Math.Abs(counts.Skip(1).Sum()-1000)<160 && counts.All(x=>x>0),"default chances");
+            Check(Math.Abs(counts[0]-7000)<410 && Math.Abs(counts.Skip(1).Sum()-3000)<275 && counts.All(x=>x>0),"default chances");
 
             // Enter through SPT's patched method as well, with the original bot loot tables.
             if (MountCollection.Config.Active.ScavDrops.SequenceEqual(defaults.ScavDrops))

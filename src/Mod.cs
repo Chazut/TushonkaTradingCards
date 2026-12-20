@@ -21,7 +21,7 @@ public record Metadata : IModMetadata
     public string Name { get; init; } = "Tushonka Trading Cards";
     public string Author { get; init; } = "Chazut";
     public List<string>? Contributors { get; init; }
-    public SemanticVersioning.Version Version { get; init; } = new("1.1.0");
+    public SemanticVersioning.Version Version { get; init; } = new("1.0.0");
     public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.5");
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } =

@@ -9,7 +9,7 @@ internal sealed record Settings
 {
     public double Loose { get; init; } = 3.7;
     // One roll per AI Scav (loose card, any booster). Pack shares follow PackIds order.
-    public double[] ScavDrops { get; init; } = [5, 1];
+    public double[] ScavDrops { get; init; } = [7, 3];
     public double[] ScavPackMix { get; init; } = [65, 25, 7, 2, 1];
     public bool[] Containers { get; init; } = [true, true, true, true, true, true, true];
     public double[] Rarities { get; init; } = [50, 29, 10, 5, 3, 2, 1];

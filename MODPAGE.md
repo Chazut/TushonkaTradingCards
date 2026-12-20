@@ -54,17 +54,17 @@ Back up your profile before removing TTC. If no other copy of the collection is 
 
 #### Scavs you kill
 
-**Check the pockets first, then the rig and backpack.** Each regular AI Scav and Scav sniper gets one roll when SPT generates their gear. By default, that's a **5% chance of a loose card**, a **1% chance of a sealed booster** and a **94% chance of neither**.
+**Check the pockets first, then the rig and backpack.** Each regular AI Scav and Scav sniper gets one roll when SPT generates their gear. By default, that's a **7% chance of a loose card**, a **3% chance of a sealed booster** and a **90% chance of neither**.
 
 TTC looks for a free **1×1 slot** in that order. If all three are full or missing, the Scav keeps the original loot. Moving on to the next slot doesn't give the Scav another roll. Player Scavs, PMCs, bosses, guards and event roles are excluded.
 
 | Pack | Share of Scav boosters | Chance per eligible Scav with room |
 | --- | ---: | ---: |
-| Field | 65% | 0.65% |
-| Supply | 25% | 0.25% |
-| Elite | 7% | 0.07% |
-| Black Ops | 2% | 0.02% |
-| Classified | 1% | 0.01% |
+| Field | 65% | 1.95% |
+| Supply | 25% | 0.75% |
+| Elite | 7% | 0.21% |
+| Black Ops | 2% | 0.06% |
+| Classified | 1% | 0.03% |
 
 You can change these odds under **Raid loot → Scav loot**. Set either drop chance to zero to disable it. The five booster shares must add up to 100%. The same settings apply if you use **Progressive Bot System (APBS)**.
 
