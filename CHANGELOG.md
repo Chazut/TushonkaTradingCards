@@ -1,3 +1,7 @@
+# Unreleased — More illustration foils on Tactical cards
+
+- Tactical 2D illustrations now roll 10% Detail, 6% Outline and 4% Full Subject by default. The other 80% stay plain. Existing settings and Prestige 3D odds stay unchanged.
+
 # 1.1.0 — Check the Scav's pockets
 
 - Regular AI Scavs and Scav snipers can carry one loose TTC card (5%) or one sealed booster (1%).

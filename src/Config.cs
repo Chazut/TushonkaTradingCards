@@ -18,7 +18,7 @@ internal sealed record Settings
     public double[] Art { get; init; } = [10, 10];
     public double[] Finishes { get; init; } = [10, 6, 4];
     public double[] Stickers { get; init; } = [10, 6, 4];
-    public double[] Picture { get; init; } = [5, 3, 2];
+    public double[] Picture { get; init; } = [10, 6, 4];
     public double[] Foils { get; init; } = [10, 10, 10, 10];
     public Pack[] Packs { get; init; } =
     [

@@ -40,6 +40,10 @@ for card in all_cards.values():
     for layer in layers: note(layer)
     if card['type']=='2d':
         assert len(card['foilLayers'])==8
+        front = {l['key']:l for l in card['front']}
+        effects = [front['card:front_'+slot] for slot in ('28','24','25')]
+        assert [l['chance'] for l in effects] == [10,6,4], card['tpl']
+        assert len({l['group'] for l in effects}) == 1 and effects[0]['group'], card['tpl']
     else:
         assert len(card['foilLayers'])==6
         base_id = next(r['id'] for r in catalog['cards'] if r['type']=='2d' and r['id_key']+'.prestige3d'==next(s['id_key'] for s in catalog['cards'] if s['id']==card['tpl']))

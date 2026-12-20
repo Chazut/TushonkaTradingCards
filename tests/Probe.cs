@@ -37,11 +37,18 @@ public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterP
         var draws=Enumerable.Range(0,100000).Select(_=>index.Cards[pool.Pick(rng)!].Rarity).GroupBy(x=>x).ToDictionary(g=>g.Key,g=>g.Count());
         for(int i=0;i<7;i++)Assert(Math.Abs(draws.GetValueOrDefault(Settings.Tiers[i])/1000d-cfg.Rarities[i])<0.7,"Incorrect rarity weight");
         report.Add(JsonSerializer.Serialize(draws));
-        var ak=index.Layers["e0c868ea8de03720cdf3e4d2"];
+        const string akId="e0c868ea8de03720cdf3e4d2";
+        var ak=index.Layers[akId];
+        var slots=services.GetRequiredService<CardStore>().LayersOf(akId,Catalog.Id)
+            .Where(l=>l.OwnerId==akId).ToDictionary(l=>l.Key,l=>l.Id);
+        var picture=ak.Single(l=>l.Id==slots["card:front_23"]);
+        Assert(picture.IsGroup && Math.Abs(picture.Chance-cfg.Picture.Sum())<1e-8,"Artwork foil group chance");
+        var effects=new[] {"28","24","25"}.Select(slot=>slots["card:front_"+slot]).ToArray();
         var count=new Dictionary<string,int>();
         for(int i=0;i<20000;i++)
         {
-            var stamp=copies.Roll("e0c868ea8de03720cdf3e4d2");
+            var stamp=copies.Roll(akId);
+            Assert(effects.Count(stamp.Layers.Contains)<=1,"Stacked artwork foils");
             foreach(var key in stamp.Layers) count[key]=count.GetValueOrDefault(key)+1;
             foreach(var key in stamp.Foils.Keys) count["foil"+key]=count.GetValueOrDefault("foil"+key)+1;
         }
@@ -54,7 +61,10 @@ public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterP
                 Assert(Math.Abs(count.GetValueOrDefault(layer.Id)/200d-rate)<2.5,"Incorrect variant rate");
             }
         }
-        report.Add("20000 real card rolls passed");
+        var hitsByEffect=effects.Select(id=>count.GetValueOrDefault("foil"+id)).ToArray();
+        for(int i=0;i<effects.Length;i++)
+            Assert(Math.Abs(hitsByEffect[i]/200d-cfg.Picture[i])<2.5,"Artwork foil did not match configured chance");
+        report.Add($"20000 AK rolls (Detail, Outline, Full subject, plain): {string.Join(", ",hitsByEffect)}, {20000-hitsByEffect.Sum()}");
         var packs=(Dictionary<MongoId,(PackRow Pack,RarityRoller Pool)>)typeof(BoosterPacks).GetField("_packs",flags)!.GetValue(boosters)!;
         var roll=typeof(BoosterPacks).GetMethod("Roll",flags)!;
         var odds=cfg.Rarities[6]/cfg.Rarities.Skip(4).Sum();

@@ -49,6 +49,9 @@ const url=process.env.TTC_URL||'http://127.0.0.1:17864'
  assert.equal(await field('loose').inputValue(),'3.7')
  assert.equal(await field('scavDrops.0').inputValue(),'5')
  assert.equal(await field('scavDrops.1').inputValue(),'1')
+ await btn(4).click()
+ assert.deepEqual(await Promise.all([0,1,2].map(i=>field('picture.'+i).inputValue())),['10','6','4'])
+ assert.equal(await p.locator('#picturerest').innerText(),'80%')
  await btn(1).click()
  assert.equal(await p.locator('#odds4').innerText(),'42.13%')
  await p.locator('#undo:enabled').count()&&await p.locator('#undo').click()
@@ -80,7 +83,7 @@ const url=process.env.TTC_URL||'http://127.0.0.1:17864'
  await field('finishes.0').fill('0')
  await btn(4).click()
  await field('stickers.0').fill('25')
- await field('picture.2').fill('4')
+ await field('picture.2').fill('7')
  await field('foils.1').fill('0')
  await p.locator('#save').click()
  await p.waitForFunction(()=>document.querySelector('#status').textContent==='Restart required',null,{timeout:3500})
@@ -90,6 +93,9 @@ const url=process.env.TTC_URL||'http://127.0.0.1:17864'
  assert.equal(await field('scavDrops.0').inputValue(),'3.125')
  assert.equal(await field('scavDrops.1').inputValue(),'2.5')
  assert.equal(await field('scavPackMix.4').inputValue(),'0')
+ await btn(4).click()
+ assert.equal(await field('picture.2').inputValue(),'7')
+ assert.equal(await p.locator('#picturerest').innerText(),'77%')
  console.log('Saved settings persist. OK')
  }
  }finally{await b.close()}

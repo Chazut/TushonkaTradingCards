@@ -101,11 +101,11 @@ Each card within a tier is equally likely. The **1%** is per unrestricted TTC dr
 | Alternate art, 2D only | 10% for each of two styles |
 | Special finish, 2D only | 10% Spot Varnish, 6% series finish, 4% Rarity Glow |
 | Sticker | 10% Archive, 6% Inspection, 4% TTC Monogram |
-| 2D artwork foil | 5% Detail, 3% Outline, 2% Full Subject |
+| 2D artwork foil | 10% Detail, 6% Outline, 4% Full Subject |
 | 3D artwork foil | 10% across the full illustration |
 | Lettering, topography, sticker | 10% each, rolled independently. The sticker roll requires a sticker. |
 
-At these defaults, **37.32% of Tactical 2D** copies have the original art with no special finish, sticker or foil. These are the starting settings. The server owner can change them in the WebUI.
+At these defaults, **33.18% of Tactical 2D** copies have the original art with no special finish, sticker or foil. The server owner can change the odds in the WebUI.
 
 ### Resale
 
@@ -201,13 +201,13 @@ A Tactical card has **1,344 possible combinations** of art, finish, sticker and 
 
 ![Knight rotating through Detail, Outline and Full Subject foils](media/TTC-Foils.gif)
 
-A Tactical illustration has a **10% chance** to roll one of these effects.
+A Tactical 2D illustration has a **20% chance** to roll one foil effect. The other **80%** have a plain illustration and can still roll foils on the rest of the card.
 
 | Artwork foil | Chance per Tactical card |
 | --- | ---: |
-| Detail | 5% |
-| Outline | 3% |
-| Full Subject | 2% |
+| Detail | 10% |
+| Outline | 6% |
+| Full Subject | 4% |
 
 On **Prestige 3D** cards, the illustration has a **10% chance** to turn holographic across the whole image.
 
