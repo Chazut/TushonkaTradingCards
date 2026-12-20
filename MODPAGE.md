@@ -262,6 +262,8 @@ I have spent more time staring at the alignment of a suppressor than I ever expe
 - [Chazut](https://sp-mod.com/user/53567/chazut) for Tushonka Trading Cards.
 - The SPT community for the stories, questionable decisions and raid traditions that filled these 20 series.
 
+Tushonka Trading Cards is distributed under the [MIT License](https://github.com/Chazut/TushonkaTradingCards/blob/main/LICENSE).
+
 **Found a problem?** Let me know in the Forge comments with the card number, the edition, your DaCard version and a screenshot. For installation problems, include the TTC and DaCard startup messages.
 
 If you enjoy the collection, [you can buy me a coffee](https://ko-fi.com/chazut). I'd also love to see your rarest pull. 👀

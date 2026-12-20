@@ -52,3 +52,9 @@ Use an isolated SPT test copy with no live profiles.
 - Run `tests/verify.py PATH_TO_CHAZUT_TTC PORT` with Python 3 to check the default catalog, texture routes and Prestige prices against the local test server.
 - Run `node tests/ui.cjs` with Playwright available and `CHROME` pointing to Chrome. Use `--save` only in a test instance. It saves an alternate configuration for restart tests.
 - A build with `-p:IsolatedProbe=true -o artifacts/probe` exercises the real DaCard roller, pack draws, container placement, Scav loot generation and full inventory handling. The probe writes `ttc-probe.txt` under the test server's working directory. Never ship this build.
+
+## License
+
+Tushonka Trading Cards is distributed under the [MIT License](LICENSE). Copyright (c) 2026 Chazut.
+
+The release includes `LICENSE.txt` alongside the server DLL. The Barlow typeface retains its SIL Open Font License 1.1 in `Barlow-OFL.txt`. DaCard remains under its own license.

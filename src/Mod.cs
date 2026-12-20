@@ -27,7 +27,7 @@ public record Metadata : IModMetadata
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } =
         new() { ["com.guro.dacard"] = new("=2.1.0") };
     public string? Url { get; init; }
-    public string License { get; init; } = "All rights reserved";
+    public string License { get; init; } = "MIT";
     public bool HasPrepatcher { get; init; }
 }
 
