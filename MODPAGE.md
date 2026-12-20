@@ -6,6 +6,8 @@
 
 **Tushonka Trading Cards (TTC)** is an SPT server mod that adds **300 cards across 20 series** and a **configuration WebUI**. It requires [DaCard 2.1.0 by Guro](https://sp-mod.com/mod/3090/dacard). Every card has a **Tactical 2D** edition and a **Prestige 3D** edition. That's **600 editions** to collect, plus five booster packs to hunt down.
 
+[DaCard Fixes](https://github.com/Chazut/DaCardFixes) is **required on SPT 4.1.7** for DaCard 2.1.0 to load on the server. I also **recommend the client plugin** to reduce the stutters that can occur every five seconds after you inspect a card.
+
 ![TTC teaser showing alternate artwork, holographic foils, custom stickers, five boosters and Tagilla in 3D](media/TTC-Teaser.gif)
 
 I rebuilt TTC around the things we remember after a wipe. Your first AK. The sound of a sledgehammer in Factory. The fully modded rifle you've been saving for a special occasion since February. That last one got its own card, **Gear Fear**.
@@ -25,9 +27,10 @@ TTC now loads the cards and packs automatically when you start SPT. You can pick
 #### First installation
 
 1. Install [DaCard 2.1.0 by Guro](https://sp-mod.com/mod/3090/dacard), including its server files and client plugin. TTC targets **SPT 4.1.5–4.1.x** and was tested on **4.1.6**.
-2. With the server stopped, extract **Tushonka-Trading-Cards.zip** to the SPT game folder that contains `SPT_Runtime`.
-3. Check for `SPT_Runtime/user/mods/Chazut-TTC/Tushonka.Server.dll` and the `cards` folder next to it.
-4. Start SPT. Look for `[TTC] 600 editions, 5 packs` in the server console.
+2. On **SPT 4.1.7**, install the `SPT_Runtime` folder from [DaCard Fixes](https://github.com/Chazut/DaCardFixes) on the server to fix the Fence startup error. On all supported versions, I recommend installing its `BepInEx` folder on each client to reduce stutters.
+3. With the server stopped, extract **Tushonka-Trading-Cards.zip** to the SPT game folder that contains `SPT_Runtime`.
+4. Check for `SPT_Runtime/user/mods/Chazut-TTC/Tushonka.Server.dll` and the `cards` folder next to it.
+5. Start SPT. Look for `[TTC] 600 editions, 5 packs` in the server console.
 
 TTC registers the collection at startup. **No DaCard Dashboard import is needed.** The original TTC trader mod is not required.
 
