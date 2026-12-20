@@ -1,60 +1,138 @@
 # Tushonka Trading Cards
 
-An SPT 4.1 server mod by Chazut. Requires [DaCard 2.1.0 by Guro](https://sp-mod.com/mod/3090/dacard) on the client and server. Targets SPT 4.1.5 or later in the 4.1 series. Server checks used SPT 4.1.6.
+**[Download TTC 4.0.0 (ZIP, 3.58 GB)](https://ttc-download.chazut.workers.dev/TTC-4.0.0.zip)** · [Installation](#installation) · [Gallery](#gallery) · [Server settings](#server-settings) · [Build from source](#build-from-source)
 
-## Install
+Tushonka Trading Cards adds **300 collectible cards in 20 series** to SPT. Find a loose card in a jacket, pull a booster out of a Scav's rig or pick up a pack from Geek. Fill your DaCard binder with **Tactical 2D** and **Prestige 3D** editions of everything from the AK-74N to the moment your squad learned about insurance fraud.
 
-1. Stop SPT and install DaCard 2.1.0.
-2. Extract `Tushonka-Trading-Cards.zip` beside `SPT_Runtime`. Confirm that `SPT_Runtime/user/mods/Chazut-TTC` contains `Tushonka.Server.dll`, `catalog.json` and the `cards` folder.
-3. Start SPT and check the log for `[TTC] 600 editions, 5 packs`.
-4. On the host, open `http://127.0.0.1:17864`. Save settings, restart SPT and reconnect the game. If the port is occupied, set the server process environment variable `TTC_PORT` to an available port from 1024 to 65535 before starting SPT.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-Teaser.gif" width="512" alt="TTC in motion, from Killa's alternate artwork to a Prestige 3D pull">
+</p>
 
-No dashboard import or original TTC trader mod is needed. The WebUI binds to IPv4 loopback. It saves to `settings.json` beside the server DLL and keeps the previous save as `settings.json.bak`. Invalid settings files produce a warning and defaults apply for that session. No settings file ships in the release.
+## Installation
 
-## How it works
+| Component | Where it goes |
+| --- | --- |
+| [DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) by Guro | Required on the SPT server and every game client |
+| [DaCard Fixes](https://github.com/Chazut/DaCardFixes/releases/tag/1.0.0) | Server fix required on **SPT 4.1.7**. The optional client plugin reduces the recurring stutter after inspecting cards. |
+| [TTC 4.0.0](https://ttc-download.chazut.workers.dev/TTC-4.0.0.zip) | Server only. The ZIP contains the mod, the card catalog and the artwork. |
 
-The mod mounts its catalog during DaCard's startup, after schema initialization and before item registration. It copies DaCard's SQLite metadata into memory and replaces only the TTC collection in that copy. Assets are read from the TTC folder. The original DaCard files and database remain under DaCard's control. An older Dashboard import with the same collection ID can stay installed. TTC edits from the Dashboard are not merged. The WebUI controls the active catalog. Existing card, layer, pack and foil identifiers are preserved.
+TTC targets **SPT 4.1.5 through the rest of the 4.1 series**. Server tests used SPT 4.1.6.
 
-TTC separates its loose and booster pools from the global DaCard pool and calls DaCard's placement routine with its own rates and container selection. Other mods may still change available space. DaCard handles rendering, pack opening, the ledger and the Geek trader. The WebUI shows estimates based on Geek's server-side buying coefficient. The final in-game offer takes priority.
+1. Back up your profile. Stop SPT and install the dependencies above.
+2. Extract `TTC-4.0.0.zip` into the SPT folder containing `SPT_Runtime`. Install TTC and DaCard on the same drive.
+3. Check that `SPT_Runtime/user/mods/Chazut-TTC/` contains `Tushonka.Server.dll`, `catalog.json` and the `cards` folder.
+4. Start the server and look for `[TTC] 600 editions, 5 packs` in the console. Launch the game and visit Geek for a binder.
 
-Regular AI Scavs and Scav snipers get a single additional roll after SPT fills their inventory. The default `scavDrops` values are 7% for a loose card and 3% for a sealed booster. The remaining 90% yields nothing. SPT tries pockets, tactical rig and backpack in order, preserving existing loot. The `scavPackMix` percentages split the booster chance among Field, Supply, Elite, Black Ops and Classified packs. Both settings are under **Raid loot → Scav loot** and work independently of container settings. Saved values take precedence. Missing settings inherit the defaults.
+TTC loads automatically. **Skip the DaCard Dashboard import.** GitHub's generated source archives omit the playable card assets.
 
-TTC also detects Progressive Bot System (APBS) when installed. APBS runs a separate loot generator for the roles it manages. TTC uses the same drop rules and SPT inventory checks on both paths.
+**Upgrading from TTC 3.x?** Back up your profile before removing the old standalone mod. Version 4.0.0 doesn't convert those items or quests. Geek handles trades while Kolya's new barters and questline are in planning.
 
-The seven default container types, Scav odds, price examples and pack guarantees are listed in [the Forge page](MODPAGE.md). The Forge media are distributed separately from this source repository.
+## Gallery
 
-## Updates and removal
+**Tilt the cards.** On the left, the illustration stays flat. On the right, Killa and Tagilla shift against the Factory windows as DaCard renders the depth map.
 
-Back up profiles before removing any collection. Stop SPT before replacing the mod files. Keep `settings.json` for updates. To uninstall, move the `Chazut-TTC` folder out of `user/mods`. If you already imported the collection manually, DaCard will see that original copy again. If a copy is missing, DaCard's retired-item cleanup can affect existing cards, packs and binders at the next startup.
+![Card 237, Killa and Tagilla, tilted side by side in Tactical 2D and Prestige 3D](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-Prestige-3D.gif)
 
-## Build
+Prestige 3D has a **1% chance per unrestricted draw**. Each Prestige starts at **10× the base value** of the matching Tactical card. Both editions can roll foils and numbered stickers.
 
-Use the .NET 10 SDK with a local SPT and DaCard installation. From PowerShell in this repository, run
+<details>
+<summary><strong>Alternate art and finishes</strong> · Three illustrations per Tactical card</summary>
+
+![Three illustrations each for the AK-74N, Factory Friday and Lightkeeper's Island Jetty](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-Alternate-Art.gif)
+
+Each series brings two alternate styles and its own finish. On a Tactical copy the art roll is 80% original and 10% for each alternate. The finish rolls separately, with a 10% chance of Spot Varnish, 6% for the series finish and 4% for Rarity Glow.
+
+</details>
+
+<details>
+<summary><strong>Foils</strong> · Detail, Outline and Full Subject</summary>
+
+![Knight showing the Detail, Outline and Full Subject foils at 10%, 6% and 4%](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-Foils.gif)
+
+Tactical artwork rolls a single foil effect or stays plain. Prestige artwork has a 10% chance of a full-image foil. Both editions get independent 10% rolls for lettering, topographic lines and the sticker when present.
+
+</details>
+
+<details>
+<summary><strong>Stickers</strong> · 1,800 designs across both editions</summary>
+
+![Archive on PACA Soft Armor, Inspection on Killa and a silver TTC Monogram on Prestige Fence](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-Stickers.gif)
+
+One in five copies has a sticker. Archive, Inspection and TTC Monogram add 25%, 50% and 100% of the card's base value respectively. The number belongs to the card, and Prestige gets a silver 3D mark.
+
+</details>
+
+## Where to find cards
+
+- **Containers.** Jackets, drawers, duffle bags, safes, ground caches, buried barrel caches and static Dead Scavs have a 3.7% loose card roll and separate rolls for each pack. With room, about 11% of eligible containers yield at least one TTC item.
+- **Scavs.** A regular AI Scav or Scav sniper has one roll for a loose card (7%), a booster (3%) or neither (90%). TTC tries pockets, tactical rig and backpack in order. It needs one free 1×1 slot and leaves existing loot in place.
+- **Geek.** Buy the binder, Field Packs and Supply Packs here. Sell spare cards to Geek and check his offer before trading. TTC cards are excluded from the flea market.
+
+![Field, Supply, Elite, Black Ops and Classified packs rotating with their card counts and minimum rarities](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-Boosters.gif)
+
+| Booster | Cards | Minimum rarity per draw | Container chance | At least one Prestige |
+| --- | ---: | --- | ---: | ---: |
+| Field | 3 | Common | 5% | 2.97% |
+| Supply | 5 | Common | 2% | 4.90% |
+| Elite | 3 | Rare | 0.5% | 13.62% |
+| Black Ops | 3 | Epic | 0.167% | 24.87% |
+| Classified | 3 | Legendary | 0.067% | 42.13% |
+
+These are the defaults. The [collector's guide](MODPAGE.md) lists all 20 series, the seven rarity weights, Scav pack shares and example resale prices.
+
+## Server settings
+
+Open [the TTC WebUI](http://127.0.0.1:17864) **on the computer running the SPT server**. Change the containers you want to search, tune the Scav and pack rolls, adjust prices or make your favorite finish more common.
+
+![TTC WebUI with seven container types, booster rates and separate Scav loot settings](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-WebUI.png)
+
+Choose **Save changes**, restart the server and reconnect. TTC stores your choices in `settings.json` beside the DLL. Subsequent saves keep the previous file as `settings.json.bak`. Invalid settings trigger a warning and defaults for that session.
+
+If the port is occupied, set the server process environment variable `TTC_PORT` to an available port from 1024 to 65535 before launch. The console prints the active address. The WebUI binds to IPv4 loopback.
+
+<details>
+<summary><strong>How TTC works with DaCard and other mods</strong></summary>
+
+TTC takes a copy of DaCard's SQLite metadata in memory after schema initialization and before item registration. It replaces only the TTC collection in that copy. Assets are read from the TTC directory. An earlier Dashboard import with the same collection ID can stay installed. TTC keeps the card, layer, pack and foil IDs. Dashboard edits stay in the original database.
+
+TTC separates its loose card and pack rolls from the global DaCard pool. It reuses DaCard's placement routine. Other collections can still compete for available slots. DaCard handles rendering, pack opening, the ledger and Geek. WebUI resale estimates use Geek's server-side buying coefficient.
+
+The vanilla Scav loot hook and the optional Progressive Bot System (APBS) hook use the same inventory checks and settings. The `scavDrops` pair controls the card and booster chances. The five `scavPackMix` percentages split booster outcomes and must add up to 100%.
+
+</details>
+
+### Updates and removal
+
+Back up profiles and stop the server. Keep `settings.json` when updating. To uninstall, move the `Chazut-TTC` folder out of `SPT_Runtime/user/mods`. A previous Dashboard import will become visible again. If the collection disappears entirely, DaCard's retired-item cleanup can affect existing cards, packs and binders at the next startup.
+
+## Build from source
+
+Use the **.NET 10 SDK**, a local SPT 4.1 installation and DaCard 2.1.0. Run this from the repository root in PowerShell.
 
 ```powershell
 dotnet build TTC.Server.csproj -c Release -p:RuntimeDir="C:\Games\SPT-4.1\SPT_Runtime"
 ```
 
-For a code-only rebuild, replace just `Tushonka.Server.dll` in an extracted TTC release with the file from `bin/Release/net10.0`. Artwork and DaCard are separate downloads. The source does not contain game assemblies, DaCard binaries, profiles or the multi-gigabyte illustrations.
+For a code change, copy `bin/Release/net10.0/Tushonka.Server.dll` into an extracted TTC release. The game assemblies, DaCard binaries, profiles and full-resolution card assets stay outside this repository's main branch.
 
-To package a staged folder containing the release assets, DLL and Barlow font notice, run
+To package a staged folder containing the release assets, DLL and Barlow license, run the following command. The packager adds the MIT notice from this repository.
 
 ```powershell
-python tools/package.py .\stage\Chazut-TTC .\artifacts\Tushonka-Trading-Cards.zip
+python tools/package.py .\stage\Chazut-TTC .\artifacts\TTC-4.0.0.zip
 ```
 
-The optional authoring tool `tools/stage.py` extracts the approved legacy artwork export into the staging folder. Update the pinned catalog digest in the packaging script and the loader when issuing a new artwork release.
+The optional authoring tool `tools/stage.py` extracts the approved legacy artwork export. A new catalog requires updating its pinned digest in both the loader and the packaging script.
 
-## Checks
+### Testing
 
-Use an isolated SPT test copy with no live profiles.
+Use an isolated SPT copy without live profiles.
 
-- Run `tests/verify.py PATH_TO_CHAZUT_TTC PORT` with Python 3 to check the default catalog, texture routes and Prestige prices against the local test server.
-- Run `node tests/ui.cjs` with Playwright available and `CHROME` pointing to Chrome. Use `--save` only in a test instance. It saves an alternate configuration for restart tests.
-- A build with `-p:IsolatedProbe=true -o artifacts/probe` exercises the real DaCard roller, pack draws, container placement, Scav loot generation and full inventory handling. The probe writes `ttc-probe.txt` under the test server's working directory. Never ship this build.
+- Run `python tests/verify.py PATH_TO_CHAZUT_TTC PORT` to verify the default catalog, texture routes and Prestige prices against the test server.
+- Run `node tests/ui.cjs` with Playwright available and `CHROME` pointing to Chrome. Use `--save` only on a test instance. It saves an alternate configuration for restart tests.
+- Add `-p:IsolatedProbe=true -o artifacts/probe` to the build command to test DaCard draws, packs, containers, Scav loot and full inventories. The probe writes `ttc-probe.txt` under the test server's working directory. Never ship this build.
 
-## License
+## Credits and license
 
-Tushonka Trading Cards is distributed under the [MIT License](LICENSE). Copyright (c) 2026 Chazut.
+Created by [Chazut](https://sp-mod.com/user/53567/chazut) with AI-assisted illustrations and development. Thanks to Guro for [DaCard](https://sp-mod.com/mod/3090/dacard) and to the SPT community for the stories behind the cards.
 
-The release includes `LICENSE.txt` alongside the server DLL. The Barlow typeface retains its SIL Open Font License 1.1 in `Barlow-OFL.txt`. DaCard remains under its own license.
+TTC is distributed under the [MIT License](LICENSE). Copyright (c) 2026 Chazut. The release includes `LICENSE.txt` beside the server DLL. Barlow retains its SIL Open Font License 1.1 in `Barlow-OFL.txt`. DaCard retains its own license.
