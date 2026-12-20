@@ -31,6 +31,10 @@ public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterP
         Assert(Get<RarityRoller>(native,"_cards").Pools.SelectMany(c=>c).All(id=>index.Cards[id].CollectionId!=Catalog.Id),"Double roll");
         Assert(Get<List<(string,double)>>(native,"_packs").All(p=>!Settings.PackIds.Contains(p.Item1)),"Duplicate pack");
         Assert(Get<double>(ttc,"_cardPercent")==cfg.Loose,"Loose rate");
+        var packRates=Get<List<(string Tpl,double Percent)>>(ttc,"_packs").ToDictionary(p=>p.Tpl,p=>p.Percent);
+        for(int i=0;i<Settings.PackIds.Length;i++)
+            Assert(Math.Abs(packRates.GetValueOrDefault(Settings.PackIds[i])-cfg.Packs[i].Chance)<1e-8,"Pack rate "+i);
+        report.Add(JsonSerializer.Serialize(new { cfg.Loose, packRates }));
         Assert(pool.Pools.SelectMany(c=>c).All(id=>index.Cards[id].CollectionId==Catalog.Id),"Mixed pool");
         ActivatorUtilities.CreateInstance<ScavProbe>(services).Run(pool,report);
         var rng=new Random(2612);

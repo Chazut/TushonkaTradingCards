@@ -64,7 +64,7 @@ One in five copies has a sticker. Archive, Inspection and TTC Monogram add 25%, 
 
 ## Where to find cards
 
-- **Containers.** Jackets, drawers, duffle bags, safes, ground caches, buried barrel caches and static Dead Scavs have a 3.7% loose card roll and separate rolls for each pack. With room, about 11% of eligible containers yield at least one TTC item.
+- **Containers.** Check jackets, drawers, duffle bags, safes, ground caches, buried barrel caches and static Dead Scavs. Each has a **9.148%** chance of a loose card and a **2.274%** chance of at least one booster by default. These rolls can overlap. With space, **11.214%** of eligible containers yield at least one TTC item.
 - **Scavs.** A regular AI Scav or Scav sniper has one roll for a loose card (7%), a booster (3%) or neither (90%). TTC tries pockets, tactical rig and backpack in order. It needs one free 1×1 slot and leaves existing loot in place.
 - **Geek.** Buy the binder, Field Packs and Supply Packs here. Sell spare cards to Geek and check his offer before trading. TTC cards are excluded from the flea market.
 
@@ -72,11 +72,11 @@ One in five copies has a sticker. Archive, Inspection and TTC Monogram add 25%, 
 
 | Booster | Cards | Minimum rarity per draw | Container chance | At least one Prestige |
 | --- | ---: | --- | ---: | ---: |
-| Field | 3 | Common | 5% | 2.97% |
-| Supply | 5 | Common | 2% | 4.90% |
-| Elite | 3 | Rare | 0.5% | 13.62% |
-| Black Ops | 3 | Epic | 0.167% | 24.87% |
-| Classified | 3 | Legendary | 0.067% | 42.13% |
+| Field | 3 | Common | 1.479% | 2.97% |
+| Supply | 5 | Common | 0.591% | 4.90% |
+| Elite | 3 | Rare | 0.148% | 13.62% |
+| Black Ops | 3 | Epic | 0.049% | 24.87% |
+| Classified | 3 | Legendary | 0.020% | 42.13% |
 
 These are the defaults. The [collector's guide](MODPAGE.md) lists all 20 series, the seven rarity weights, Scav pack shares and example resale prices.
 
@@ -84,7 +84,9 @@ These are the defaults. The [collector's guide](MODPAGE.md) lists all 20 series,
 
 Open [the TTC WebUI](http://127.0.0.1:17864) **on the computer running the SPT server**. Change the containers you want to search, tune the Scav and pack rolls, adjust prices or make your favorite finish more common.
 
-![TTC WebUI with seven container types, booster rates and separate Scav loot settings](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-WebUI.png)
+![TTC WebUI with seven container types, booster rates and separate Scav loot settings](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-WebUI-loot.png)
+
+TTC keeps existing settings when you update. To adopt just these drop rates, enter the loose card chance under **Raid loot** and the five pack chances under **Booster packs**. **Restore all defaults** resets every section, including prices and visual effects.
 
 Choose **Save changes**, restart the server and reconnect. TTC stores your choices in `settings.json` beside the DLL. Subsequent saves keep the previous file as `settings.json.bak`. Invalid settings trigger a warning and defaults for that session.
 

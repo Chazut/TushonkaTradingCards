@@ -7,7 +7,7 @@ internal record Pack(double Chance, int Price, bool ForSale);
 
 internal sealed record Settings
 {
-    public double Loose { get; init; } = 3.7;
+    public double Loose { get; init; } = 9.148;
     // One roll per AI Scav (loose card, any booster). Pack shares follow PackIds order.
     public double[] ScavDrops { get; init; } = [7, 3];
     public double[] ScavPackMix { get; init; } = [65, 25, 7, 2, 1];
@@ -22,8 +22,8 @@ internal sealed record Settings
     public double[] Foils { get; init; } = [10, 10, 10, 10];
     public Pack[] Packs { get; init; } =
     [
-        new(5, 130000, true), new(2, 205000, true), new(.5, 400000, false),
-        new(.167, 720000, false), new(.067, 1050000, false)
+        new(1.479, 130000, true), new(0.591, 205000, true), new(0.148, 400000, false),
+        new(0.049, 720000, false), new(0.020, 1050000, false)
     ];
 
     public static readonly string[] Bins =

@@ -47,7 +47,10 @@ const url=process.env.TTC_URL||'http://127.0.0.1:17864'
  assert(await p.locator('#save').isEnabled())
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Scav loot overflow')
  await p.locator('#reset').click()
- assert.equal(await field('loose').inputValue(),'3.7')
+ assert.equal(await field('loose').inputValue(),'9.148')
+ assert.equal(await p.locator('#rate').inputValue(),'9.148')
+ assert.deepEqual(await Promise.all(['roll','sealed','any'].map(id=>p.locator('#'+id).innerText())),
+   ['9.148%','2.274%','11.214%'])
  assert.equal(await field('scavDrops.0').inputValue(),'7')
  assert.equal(await field('scavDrops.1').inputValue(),'3')
  assert.equal(await p.locator('#scavTotal').innerText(),'10% per Scav')
@@ -57,6 +60,8 @@ const url=process.env.TTC_URL||'http://127.0.0.1:17864'
  assert.deepEqual(await Promise.all([0,1,2].map(i=>field('picture.'+i).inputValue())),['10','6','4'])
  assert.equal(await p.locator('#picturerest').innerText(),'80%')
  await btn(1).click()
+ assert.deepEqual(await Promise.all([0,1,2,3,4].map(i=>field('packs.'+i+'.chance').inputValue())),
+   ['1.479','0.591','0.148','0.049','0.02'])
  assert.equal(await p.locator('#odds4').innerText(),'42.13%')
  await p.locator('#undo:enabled').count()&&await p.locator('#undo').click()
  assert.deepEqual(errors,[])

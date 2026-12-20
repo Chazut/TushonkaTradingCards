@@ -45,7 +45,7 @@ TTC targets **SPT 4.1.5 and later 4.1.x patches**. I tested the server on **4.1.
 
 **Jackets, drawers, duffle bags, safes, ground caches, buried barrel caches and Dead Scavs** can all hold TTC loot. Dead Scavs here means the bodies already on the map.
 
-Each eligible container rolls **3.7% for a loose card** and separately for each pack below. That's about **7.58% for at least one pack** and **11% for any TTC loot** when there's space. You can find a card and a pack together.
+By default, each eligible container has a **9.148% chance of a loose card** and a **2.274% chance of at least one booster**. The server rolls for the loose card and each of the five packs separately, so you can find both together. With room for loot, **11.214% of eligible containers** yield at least one TTC item.
 
 **Regular AI Scavs and Scav snipers** get one roll when the server generates their gear. Each can carry a loose card (7%), a booster (3%) or neither (90%). Check **pockets → rig → backpack**. Each drop needs one free 1×1 slot. A full inventory keeps its existing loot.
 
@@ -65,11 +65,11 @@ Each eligible container rolls **3.7% for a loose card** and separately for each 
 
 | Pack | Container roll | Share of Scav packs | Base price |
 | --- | ---: | ---: | ---: |
-| Field | 5% | 65% | 130,000 ₽ |
-| Supply | 2% | 25% | 205,000 ₽ |
-| Elite | 0.5% | 7% | 400,000 ₽ |
-| Black Ops | 0.167% | 2% | 720,000 ₽ |
-| Classified | 0.067% | 1% | 1,050,000 ₽ |
+| Field | 1.479% | 65% | 130,000 ₽ |
+| Supply | 0.591% | 25% | 205,000 ₽ |
+| Elite | 0.148% | 7% | 400,000 ₽ |
+| Black Ops | 0.049% | 2% | 720,000 ₽ |
+| Classified | 0.020% | 1% | 1,050,000 ₽ |
 
 All five drop in raid. **Geek sells Field and Supply** by default. The other prices are reference values. The Scav percentages split the 3% booster roll.
 
@@ -169,7 +169,7 @@ DaCard calculates the foil premium from the share of eligible visible layers tha
 
 With the server running, open **`http://127.0.0.1:17864`** on the computer hosting SPT. You can play with the defaults without opening this page.
 
-![TTC WebUI with seven container types, booster rates and separate Scav loot settings](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-WebUI.png)
+![TTC WebUI with seven container types, booster rates and separate Scav loot settings](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-WebUI-loot.png)
 
 | What you want to change | Where to go |
 | --- | --- |
@@ -179,6 +179,8 @@ With the server running, open **`http://127.0.0.1:17864`** on the computer hosti
 | Tune the seven rarities, card values or Prestige multiplier | Rarity & value |
 | Adjust alternate art and surface finishes | Art & finishes |
 | Change the picture, lettering, map or sticker rolls | Foils & stickers |
+
+TTC keeps existing settings when you update. To adopt just these drop rates, enter the loose card chance under **Raid loot** and the five pack chances under **Booster packs**. **Restore all defaults** resets every section, including prices and visual effects.
 
 Click **Save changes**, restart the SPT server and reconnect. If the page won't open, check the address printed in the server console.
 

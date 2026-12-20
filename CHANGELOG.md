@@ -2,6 +2,7 @@
 
 - Load all 300 Tactical and 300 Prestige editions, the binder and five booster packs at server startup.
 - Configure TTC separately through a local WebUI, including container filters, rarity chances, pack sales, values, art, finishes, foils and stickers.
+- Each eligible container now has a 9.148% chance of a loose card and a 2.274% chance of at least one booster. Existing server settings are preserved.
 - Tactical 2D illustrations roll 10% Detail, 6% Outline and 4% Full Subject by default. The other 80% stay plain.
 - Regular AI Scavs and Scav snipers can carry one loose TTC card (7%) or one sealed booster (3%). TTC tries pockets, tactical rig and backpack in order, preserving existing loot.
 - Adjust both drop chances and the split between all five packs under **Raid loot → Scav loot**, independently of containers. Scav drops also work with Progressive Bot System (APBS).
