@@ -1,4 +1,4 @@
-# 1.0.0 — Build your collection, set your own odds
+# 4.0.0 — Build your collection, set your own odds
 
 - Load all 300 Tactical and 300 Prestige editions, the binder and five booster packs at server startup.
 - Configure TTC separately through a local WebUI, including container filters, rarity chances, pack sales, values, art, finishes, foils and stickers.
