@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <LangVersion Condition="'$(SPTVersion)' == '5.0'">preview</LangVersion>
     <RootNamespace>Tushonka</RootNamespace>
     <AssemblyName>Tushonka.Server</AssemblyName>
     <Version>4.0.0</Version>
@@ -10,9 +11,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Never resolve references from an older staged server or test copy. -->
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
     <DebugType>none</DebugType>
     <GenerateDependencyFile>false</GenerateDependencyFile>
-    <RuntimeDir Condition="'$(RuntimeDir)'==''">C:\Games\SPT-4.1\SPT_Runtime</RuntimeDir>
+    <RuntimeDir Condition="'$(RuntimeDir)'==''">$(SPT_DIR)</RuntimeDir>
     <DaCardDir Condition="'$(DaCardDir)'==''">$(RuntimeDir)\user\mods\Guro-DaCard</DaCardDir>
   </PropertyGroup>
   <ItemDefinitionGroup><Reference><Private>false</Private></Reference></ItemDefinitionGroup>

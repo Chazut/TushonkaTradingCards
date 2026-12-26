@@ -22,7 +22,11 @@ public record Metadata : IModMetadata
     public string Author { get; init; } = "Chazut";
     public List<string>? Contributors { get; init; }
     public SemanticVersioning.Version Version { get; init; } = new("4.0.0");
+#if SPT5
+    public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
+#else
     public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.5");
+#endif
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } =
         new() { ["com.guro.dacard"] = new("=2.1.0") };

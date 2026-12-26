@@ -86,7 +86,15 @@ public class Probe(CardIndex index, CardCopies copies, CardLoot native, BoosterP
         {
             var test=Enumerable.Range(0,2000).Select(_=>{
                 var root=new MongoId();
-                return new SpawnpointTemplate{ Root=root.ToString(),Items=[new SptLootItem{Id=root,Template=new MongoId(Settings.Bins[i])}] };
+                return new SpawnpointTemplate
+                {
+#if SPT5
+                    Id = root.ToString(), IsContainer = true, UseGravity = false, RandomRotation = false,
+                    Position = new() { X = 0, Y = 0, Z = 0 }, Rotation = new() { X = 0, Y = 0, Z = 0 },
+                    IsAlwaysSpawn = true, IsGroupPosition = false, GroupPositions = [],
+#endif
+                    Root=root.ToString(),Items=[new SptLootItem{Id=root,Template=new MongoId(Settings.Bins[i])}]
+                };
             }).ToList();
             TtcLoot.Postfix("TTC-check",test);
             var results=test.SelectMany(o=>o.Items!.Skip(1)).ToList();

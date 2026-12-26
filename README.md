@@ -109,6 +109,18 @@ Back up profiles and stop the server. Keep `settings.json` when updating. To uni
 
 ## Build from source
 
+### SPT 5.0
+
+Install the matching SPT 5 builds of DaCard 2.1.0 and DaCard Fixes first. Compile against the target installation.
+
+```powershell
+dotnet build TTC.Server.csproj -c Release -p:SPTVersion=5.0 -p:GameRoot="D:\Games\SPT5"
+```
+
+Use `bin/5.0/Release/net10.0/Tushonka.Server.dll` with the TTC 4.0.0 catalog, cards, pack images, licenses and settings. The existing download above contains the 4.1 server DLL. Keep the SPT 5 database separate. Only enable `IsolatedProbe` on a disposable server.
+
+### SPT 4.1
+
 Use the **.NET 10 SDK**, a local SPT 4.1 installation and DaCard 2.1.0. Run this from the repository root in PowerShell.
 
 ```powershell
