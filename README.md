@@ -21,9 +21,9 @@ Choose **SPT 4.1.5 or later in the 4.1 series** or **SPT 5.0.x**. Keep the two i
 
 **Which download do I need?**
 
-- **Fresh install** — download the full ZIP for [SPT 4.1](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-4.1.zip) or [SPT 5.0](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-5.0.zip). Each includes all the artwork and the server mod.
-- **Already have the TTC 4.0.0 or 5.0.0 artwork?** Use the [SPT 4.1 server update](https://github.com/Chazut/TushonkaTradingCards/releases/download/5.0.0/TTC-5.0.0-Server-SPT-4.1.zip) or [SPT 5.0 server update](https://github.com/Chazut/TushonkaTradingCards/releases/download/5.0.0/TTC-5.0.0-Server-SPT-5.0.zip). Keep your catalog, artwork and settings.
-- **Coming from TTC 3.x?** Back up your profile before removing the old standalone mod. Those items and quests do not carry over.
+Download the full ZIP for [SPT 4.1](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-4.1.zip) or [SPT 5.0](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-5.0.zip). Each ZIP includes the server mod, the collection and all artwork. Use the same download for a fresh install or an update.
+
+**Coming from TTC 3.x?** Back up your profile before removing the old standalone mod. Those items and quests do not carry over.
 
 ## Gallery
 
@@ -120,7 +120,7 @@ For a code change, copy `bin/<SPTVersion>/Release/net10.0/Tushonka.Server.dll` i
 python tools/package.py .\stage\Chazut-TTC .\artifacts
 ```
 
-The script generates two full archives plus two common artwork archives and two small server updates in `artifacts/GitHub`. It checks every entry against the staged files, excludes personal settings and rejects test probes.
+Publish only the two complete ZIPs from `artifacts`, one per SPT version. The split archives in the subfolder are for internal use. The script checks every entry against the staged files, excludes personal settings and rejects test probes.
 
 The optional authoring tool `tools/stage.py` extracts the approved legacy artwork export. A new catalog requires updating its pinned digest in both the loader and the packaging script.
 

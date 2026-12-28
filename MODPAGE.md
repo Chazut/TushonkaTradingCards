@@ -31,8 +31,7 @@ Choose **SPT 4.1.5 or later in the 4.1 series** or **SPT 5.0.x**. Keep the two i
 
 **Fika on SPT 5** — Install TTC once on the shared server. Use the [updated DaCard 3.0.0 build](https://github.com/Chazut/DaCard/releases/tag/3.0.0) on every client, including the host or headless client. Cards taken from bots and other players keep their artwork, stickers and foil effects.
 
-- **Fresh install** — download the full ZIP for [SPT 4.1](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-4.1.zip) or [SPT 5.0](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-5.0.zip). Each includes all the artwork and the server mod.
-- **Already have the TTC 4.0.0 or 5.0.0 artwork?** Use the [SPT 4.1 server update](https://github.com/Chazut/TushonkaTradingCards/releases/download/5.0.0/TTC-5.0.0-Server-SPT-4.1.zip) or [SPT 5.0 server update](https://github.com/Chazut/TushonkaTradingCards/releases/download/5.0.0/TTC-5.0.0-Server-SPT-5.0.zip). Keep your catalog, artwork and settings.
+Download the full ZIP for [SPT 4.1](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-4.1.zip) or [SPT 5.0](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-5.0.zip). Each ZIP includes the server mod, the collection and all artwork. Use the same download for a fresh install or an update.
 
 Old standalone TTC 3.x items and quests do not transfer.
 
