@@ -17,7 +17,7 @@ Choose **SPT 4.1.5 or later in the 4.1 series** or **SPT 5.0.x**. Keep the two i
 3. Extract TTC into the **server's SPT folder** containing `SPT_Runtime`. Merge the folders. Keep TTC on the same drive as DaCard.
 4. Check for `[TTC] 600 editions, 5 packs` at server startup. Visit Geek for a binder. TTC loads automatically, so you can skip the Dashboard import.
 
-**Fika on SPT 5** — Install TTC once on the shared server. Use the [updated DaCard 3.0.0 build](https://github.com/Chazut/DaCard/releases/tag/3.0.0) on every client, including the host or headless client. Cards taken from bots and other players keep their artwork, stickers and foil effects.
+**Fika on SPT 4.1 and 5.0** — Install TTC once on the shared server. Use the [updated DaCard 3.0.0 build](https://github.com/Chazut/DaCard/releases/tag/3.0.0) for your SPT version on every client, including the host or headless client. Cards taken from bots and other players keep their artwork, stickers and foil effects.
 
 **Which download do I need?**
 

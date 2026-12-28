@@ -2,7 +2,7 @@
 
 TTC now supports **SPT 4.1 and 5.0** from one codebase. Hunt down all 300 cards in Tactical 2D and Prestige 3D, open five types of boosters and tune your loot chances in the WebUI.
 
-- On SPT 5 with Fika, the updated DaCard client keeps the edition, layers and foils on cards carried by bots and players. Update all clients, including the headless host.
+- On SPT 4.1 and 5.0 with Fika, the updated DaCard client keeps the edition, layers and foils on cards carried by bots and players. Update all clients, including the headless host.
 - The server DLL now declares version 5.0.0 directly so Forge can read it without running the mod.
 - Both builds use **DaCard 3.0.x**, which includes the Fence startup fix and the client fix for recurring stutters after inspecting cards.
 - The WebUI shows the versions of TTC and DaCard your server actually loaded.
