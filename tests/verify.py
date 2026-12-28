@@ -1,20 +1,29 @@
 """Read the DaCard manifests from an isolated SPT test host with default TTC settings."""
+import argparse
 import json
 from pathlib import Path
 import ssl
-import sys
 import urllib.request
 import zlib
 
-root = Path(sys.argv[1])
-port = int(sys.argv[2]) if len(sys.argv)>2 else 18789
-base = f'https://127.0.0.1:{port}'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('mod', type=Path)
+parser.add_argument('port', type=int, nargs='?', default=18789)
+parser.add_argument('--single', action='store_true', help='Use individual card GETs on SPT 5')
+args = parser.parse_args()
+root = args.mod
+base = f'https://127.0.0.1:{args.port}'
+context = ssl._create_unverified_context()
 def fetch(path, payload=None):
     data = None if payload is None else json.dumps(payload).encode('utf-8')
-    request = urllib.request.Request(base + path, data=data, headers={'Content-Type':'application/json','requestcompressed':'0'})
-    with urllib.request.urlopen(request,context=ssl._create_unverified_context(),timeout=20) as response:
+    headers = {'Content-Type':'application/json','requestcompressed':'0','responsecompressed':'0'}
+    request = urllib.request.Request(base + path, data=data, headers=headers)
+    with urllib.request.urlopen(request,context=context,timeout=20) as response:
         body = response.read()
-        return body if body.startswith(b'\x89PNG') else json.loads(zlib.decompress(body))
+        if body.startswith(b'\x89PNG'):
+            return body
+        # SPT 5 honors responsecompressed. Older servers can still return zlib.
+        return json.loads(body if body.lstrip().startswith((b'{', b'[')) else zlib.decompress(body))
 
 catalog = json.loads((root/'catalog.json').read_bytes())
 index = fetch('/dacard/index')
@@ -30,7 +39,11 @@ for pack in index['packs']:
 all_cards={}
 for i in range(0,len(ids),80):
     batch = ids[i:i+80]
-    entries = fetch('/dacard/cards', {'tpls':batch})
+    if args.single:
+        entries = {tpl: fetch('/dacard/card/' + tpl) for tpl in batch}
+        assert all(card and card['tpl'] == tpl for tpl, card in entries.items())
+    else:
+        entries = fetch('/dacard/cards', {'tpls':batch})
     assert set(batch)==set(entries)
     all_cards.update(entries)
 for card in all_cards.values():

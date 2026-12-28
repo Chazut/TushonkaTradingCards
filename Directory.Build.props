@@ -2,7 +2,10 @@
   <PropertyGroup>
     <SPTVersion Condition="'$(SPTVersion)' == ''">4.1</SPTVersion>
     <DefineConstants Condition="'$(SPTVersion)' == '5.0'">$(DefineConstants);SPT5</DefineConstants>
-    <BaseOutputPath Condition="'$(SPTVersion)' == '5.0'">bin\5.0\</BaseOutputPath>
+    <BaseOutputPath>bin\$(SPTVersion)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\$(SPTVersion)\</BaseIntermediateOutputPath>
+    <SptApiVersion Condition="'$(SPTVersion)' == '4.1'">4.1.5</SptApiVersion>
+    <SptApiVersion Condition="'$(SPTVersion)' == '5.0'">5.0.0</SptApiVersion>
     <GameRoot Condition="'$(GameRoot)' == '' and '$(SPTVersion)' == '5.0'">D:\Games\SPT5</GameRoot>
     <GameRoot Condition="'$(GameRoot)' == ''">D:\Games\SPT-4.1</GameRoot>
     <SPT_DIR Condition="'$(SPT_DIR)' == ''">$(GameRoot)\SPT_Runtime</SPT_DIR>

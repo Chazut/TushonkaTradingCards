@@ -1,6 +1,6 @@
 # Tushonka Trading Cards
 
-**[Download TTC 4.0.0 (ZIP, 3.58 GB)](https://ttc-download.chazut.workers.dev/TTC-4.0.0.zip)** · [Installation](#installation) · [Gallery](#gallery) · [Server settings](#server-settings) · [Build from source](#build-from-source)
+**[Download TTC](https://github.com/Chazut/TushonkaTradingCards/releases)** · [Installation](#installation) · [Gallery](#gallery) · [Server settings](#server-settings) · [Build from source](#build-from-source)
 
 Tushonka Trading Cards adds **300 collectible cards in 20 series** to SPT. Find a loose card in a jacket, pull a booster out of a Scav's rig or pick up a pack from Geek. Fill your DaCard binder with **Tactical 2D** and **Prestige 3D** editions of everything from the AK-74N to the moment your squad learned about insurance fraud.
 
@@ -10,22 +10,19 @@ Tushonka Trading Cards adds **300 collectible cards in 20 series** to SPT. Find 
 
 ## Installation
 
-| Component | Where it goes |
-| --- | --- |
-| [DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) by Guro | Required on the SPT server and every game client |
-| [DaCard Fixes](https://github.com/Chazut/DaCardFixes/releases/tag/1.0.0) | Server fix required on **SPT 4.1.7**. The optional client plugin reduces the recurring stutter after inspecting cards. |
-| [TTC 4.0.0](https://ttc-download.chazut.workers.dev/TTC-4.0.0.zip) | Server only. The ZIP contains the mod, the card catalog and the artwork. |
+Choose **SPT 4.1.5 or later in the 4.1 series** or **SPT 5.0.x**. Keep the two installations and their databases separate.
 
-TTC targets **SPT 4.1.5 through the rest of the 4.1 series**. Server tests used SPT 4.1.6.
+1. Back up your profile and DaCard data. Close the game and server.
+2. Install **[DaCard 3.0.x](https://sp-mod.com/mod/3090/dacard)** for your SPT version on the server and every client. It includes DaCard Fixes. Remove the old `BepInEx/plugins/DaCardFixes` and `SPT_Runtime/user/mods/DaCardFixes` folders if present. Keep `Guro-DaCard/data`.
+3. Extract TTC into the **server's SPT folder** containing `SPT_Runtime`. Merge the folders. Keep TTC on the same drive as DaCard.
+4. Check for `[TTC] 600 editions, 5 packs` at server startup. Visit Geek for a binder. TTC loads automatically, so you can skip the Dashboard import.
 
-1. Back up your profile. Stop SPT and install the dependencies above.
-2. Extract `TTC-4.0.0.zip` into the SPT folder containing `SPT_Runtime`. Install TTC and DaCard on the same drive.
-3. Check that `SPT_Runtime/user/mods/Chazut-TTC/` contains `Tushonka.Server.dll`, `catalog.json` and the `cards` folder.
-4. Start the server and look for `[TTC] 600 editions, 5 packs` in the console. Launch the game and visit Geek for a binder.
+**Which download do I need?**
 
-TTC loads automatically. **Skip the DaCard Dashboard import.** GitHub's generated source archives omit the playable card assets.
-
-**Upgrading from TTC 3.x?** Back up your profile before removing the old standalone mod. Version 4.0.0 doesn't convert those items or quests. Geek handles trades while Kolya's new barters and questline are in planning.
+- **Fresh install from GitHub** — extract both `TTC-5.0.0-Cards-1-of-2.zip` and `TTC-5.0.0-Cards-2-of-2.zip`, plus **one** server ZIP for your SPT version, `TTC-5.0.0-Server-SPT-4.1.zip` or `TTC-5.0.0-Server-SPT-5.0.zip`. GitHub's automatic source archives omit the artwork.
+- **Full download** — the matching `TTC-5.0.0-SPT-4.1.zip` or `TTC-5.0.0-SPT-5.0.zip` includes the server and all artwork.
+- **Already running TTC 4.0.0 on this installation?** Update DaCard and extract just the matching server ZIP. Keep your catalog, artwork and `settings.json`. The cards, packs and their IDs are unchanged.
+- **Coming from TTC 3.x?** Back up your profile before removing the old standalone mod. Those items and quests do not carry over.
 
 ## Gallery
 
@@ -109,31 +106,20 @@ Back up profiles and stop the server. Keep `settings.json` when updating. To uni
 
 ## Build from source
 
-### SPT 5.0
-
-Install the matching SPT 5 builds of DaCard 2.1.0 and DaCard Fixes first. Compile against the target installation.
+Use the **.NET 10 SDK** and a DaCard 3.0.x server directory for each target. Both builds use the same source. Each has its own SPT dependencies, intermediate files and output directory.
 
 ```powershell
-dotnet build TTC.Server.csproj -c Release -p:SPTVersion=5.0 -p:GameRoot="D:\Games\SPT5"
+dotnet build TTC.Server.csproj -c Release -p:SPTVersion=4.1 -p:DaCardDir="D:\Games\SPT-4.1\SPT_Runtime\user\mods\Guro-DaCard"
+dotnet build TTC.Server.csproj -c Release -p:SPTVersion=5.0 -p:DaCardDir="D:\Games\SPT5\SPT_Runtime\user\mods\Guro-DaCard"
 ```
 
-Use `bin/5.0/Release/net10.0/Tushonka.Server.dll` with the TTC 4.0.0 catalog, cards, pack images, licenses and settings. The existing download above contains the 4.1 server DLL. Keep the SPT 5 database separate. Only enable `IsolatedProbe` on a disposable server.
-
-### SPT 4.1
-
-Use the **.NET 10 SDK**, a local SPT 4.1 installation and DaCard 2.1.0. Run this from the repository root in PowerShell.
+For a code change, copy `bin/<SPTVersion>/Release/net10.0/Tushonka.Server.dll` into an extracted TTC release for that version. To package both targets, point the script at the folder containing the approved `catalog.json`, `cards`, five pack images and `Barlow-OFL.txt`.
 
 ```powershell
-dotnet build TTC.Server.csproj -c Release -p:RuntimeDir="C:\Games\SPT-4.1\SPT_Runtime"
+python tools/package.py .\stage\Chazut-TTC .\artifacts
 ```
 
-For a code change, copy `bin/Release/net10.0/Tushonka.Server.dll` into an extracted TTC release. The game assemblies, DaCard binaries, profiles and full-resolution card assets stay outside this repository's main branch.
-
-To package a staged folder containing the release assets, DLL and Barlow license, run the following command. The packager adds the MIT notice from this repository.
-
-```powershell
-python tools/package.py .\stage\Chazut-TTC .\artifacts\TTC-4.0.0.zip
-```
+The script generates two full archives plus two common artwork archives and two small server updates in `artifacts/GitHub`. It checks every entry against the staged files, excludes personal settings and rejects test probes.
 
 The optional authoring tool `tools/stage.py` extracts the approved legacy artwork export. A new catalog requires updating its pinned digest in both the loader and the packaging script.
 
@@ -141,7 +127,7 @@ The optional authoring tool `tools/stage.py` extracts the approved legacy artwor
 
 Use an isolated SPT copy without live profiles.
 
-- Run `python tests/verify.py PATH_TO_CHAZUT_TTC PORT` to verify the default catalog, texture routes and Prestige prices against the test server.
+- Run `python tests/verify.py PATH_TO_CHAZUT_TTC PORT` to verify the default catalog, texture routes and Prestige prices against the test server. Add `--single` on SPT 5 to query individual cards. The batch POST route on that version needs the game client transport.
 - Run `node tests/ui.cjs` with Playwright available and `CHROME` pointing to Chrome. Use `--save` only on a test instance. It saves an alternate configuration for restart tests.
 - Add `-p:IsolatedProbe=true -o artifacts/probe` to the build command to test DaCard draws, packs, containers, Scav loot and full inventories. The probe writes `ttc-probe.txt` under the test server's working directory. Never ship this build.
 

@@ -6,7 +6,7 @@
 
 Collect **300 cards across 20 series** in SPT. Search fallen Scavs, open sealed boosters in your stash and fill your binder with **Tactical 2D** and **Prestige 3D** editions of the same cards. That's **600 editions** in all.
 
-**Requires [DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) by Guro.** On **SPT 4.1.7**, you also need the server component of [DaCard Fixes](https://github.com/Chazut/DaCardFixes/releases/tag/1.0.0).
+**Requires [DaCard 3.0.x](https://sp-mod.com/mod/3090/dacard).** DaCard now includes the fixes from my separate addon.
 
 ![Killa, the AK-74N and Factory Friday, followed by alternate art, foils, packs and a 3D card](https://raw.githubusercontent.com/Chazut/TushonkaTradingCards/media/4.0.0/TTC-Teaser.gif)
 
@@ -22,16 +22,14 @@ Visit **Geek** for your first binder and booster packs. If you host the server, 
 
 #### Before you start
 
-**Coming from TTC 3.x?** Back up your profile before removing the old standalone mod. Its items and quests don't transfer to 4.0.0. You can play this version without the old trader mod.
+Choose **SPT 4.1.5 or later in the 4.1 series** or **SPT 5.0.x**. Keep the two installations and their databases separate.
 
-TTC targets **SPT 4.1.5 and later 4.1.x patches**. I tested the server on **4.1.6**.
+1. Back up your profile and DaCard data. Close the game and server.
+2. Install **[DaCard 3.0.x](https://sp-mod.com/mod/3090/dacard)** for your SPT version on the server and every client. It includes DaCard Fixes. Remove the old `BepInEx/plugins/DaCardFixes` and `SPT_Runtime/user/mods/DaCardFixes` folders if present. Keep `Guro-DaCard/data`.
+3. Extract TTC into the **server's SPT folder** containing `SPT_Runtime`. Merge the folders. Keep TTC on the same drive as DaCard.
+4. Check for `[TTC] 600 editions, 5 packs` at server startup. Visit Geek for a binder. TTC loads automatically, so you can skip the Dashboard import.
 
-1. Close the game and stop the server. Install [DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) on the server and each game client.
-2. **SPT 4.1.7** needs the `SPT_Runtime` folder from [DaCard Fixes](https://github.com/Chazut/DaCardFixes/releases/tag/1.0.0) on the server. This fixes the Fence startup error. I recommend installing its optional `BepInEx` folder on each client to reduce the stutter that can recur every five seconds after inspecting a card.
-3. Download TTC from this page. Extract **TTC-4.0.0.zip** (3.58 GB) into the server's SPT folder, the one containing `SPT_Runtime`. Merge the folders.
-4. Start the server. Look for **`[TTC] 600 editions, 5 packs`** in the console. Launch the game and visit Geek for a binder.
-
-**That's it.** TTC registers its cards and packs at startup. Skip the DaCard Dashboard import.
+Pick the full TTC ZIP for your version. If you already have the complete TTC 4.0.0 artwork, the small matching server ZIP from [GitHub](https://github.com/Chazut/TushonkaTradingCards/releases) is enough. Keep your `settings.json`. Old standalone TTC 3.x items and quests do not transfer.
 
 #### Having trouble?
 
@@ -219,7 +217,7 @@ I wanted you to be able to double your chance of finding TTC cards without touch
 
 #### Where's Kolya?
 
-Geek handles TTC in 4.0.0. I want to bring **Kolya** back with new barters and a questline that gives you a reason to keep specific cards. That's planned for a future update.
+Geek handles TTC trading. I want to bring **Kolya** back with new barters and a questline that gives you a reason to keep specific cards. That's planned for a future update.
 
 #### I already imported TTC through the Dashboard. Should I delete it?
 

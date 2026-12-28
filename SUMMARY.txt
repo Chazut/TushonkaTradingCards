@@ -1,1 +1,1 @@
-Find 300 cards in raid, open five kinds of booster packs and hunt for rare Prestige 3D editions. Requires DaCard 2.1.0.
+Find 300 cards in raid, open five kinds of booster packs and hunt for rare Prestige 3D editions. Requires DaCard 3.0.x.

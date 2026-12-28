@@ -1,3 +1,11 @@
+# Tushonka Trading Cards 5.0.0 | Bring your collection to SPT 5
+
+TTC now supports **SPT 4.1 and 5.0** from one codebase. Hunt down all 300 cards in Tactical 2D and Prestige 3D, open five types of boosters and tune your loot chances in the WebUI.
+
+- Both builds use **DaCard 3.0.x**, which includes the Fence startup fix and the client fix for recurring stutters after inspecting cards.
+- The WebUI shows the versions of TTC and DaCard your server actually loaded.
+- The collection and loot defaults carry over from TTC 4.0.0. Returning players can reuse the artwork and keep their settings.
+
 # 4.0.0 — Build your collection, set your own odds
 
 - Load all 300 Tactical and 300 Prestige editions, the binder and five booster packs at server startup.

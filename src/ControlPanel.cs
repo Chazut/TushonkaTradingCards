@@ -36,7 +36,9 @@ internal static class ControlPanel
         });
         var app = builder.Build();
         using var reader = new StreamReader(typeof(ControlPanel).Assembly.GetManifestResourceStream("ttc.html")!);
-        var html = (await reader.ReadToEndAsync(stop)).Replace("{{TOKEN}}",Token);
+        var html = (await reader.ReadToEndAsync(stop)).Replace("{{TOKEN}}",Token)
+            .Replace("{{TTC_VERSION}}", Metadata.CurrentVersion)
+            .Replace("{{DACARD_VERSION}}", typeof(DaCard.Server.ModMetadata).Assembly.GetName().Version!.ToString(3));
         app.Use(async (context,next) =>
         {
             var request = context.Request;

@@ -4,7 +4,7 @@
     <LangVersion Condition="'$(SPTVersion)' == '5.0'">preview</LangVersion>
     <RootNamespace>Tushonka</RootNamespace>
     <AssemblyName>Tushonka.Server</AssemblyName>
-    <Version>4.0.0</Version>
+    <Version>5.0.0</Version>
     <Authors>Chazut</Authors>
     <Copyright>Copyright (c) 2026 Chazut</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -24,13 +24,17 @@
     <Compile Include="tests/*Probe.cs" Condition="'$(IsolatedProbe)'=='true'" />
     <EmbeddedResource Include="web/index.html" LogicalName="ttc.html" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <Reference Include="SPTarkov.Common" HintPath="$(RuntimeDir)\SPTarkov.Common.dll" />
-    <Reference Include="SPTarkov.DI" HintPath="$(RuntimeDir)\SPTarkov.DI.dll" />
-    <Reference Include="SPTarkov.Reflection" HintPath="$(RuntimeDir)\SPTarkov.Reflection.dll" />
-    <Reference Include="SPTarkov.Server.Core" HintPath="$(RuntimeDir)\SPTarkov.Server.Core.dll" />
-    <Reference Include="SemanticVersioning" HintPath="$(RuntimeDir)\SemanticVersioning.dll" />
-    <Reference Include="0Harmony" HintPath="$(RuntimeDir)\0Harmony.dll" />
+    <!-- Compile against the oldest supported patch of each SPT line. -->
+    <PackageReference Include="SPTushonka.Server.Core" Version="$(SptApiVersion)" />
+    <PackageReference Include="SPTushonka.Reflection" Version="$(SptApiVersion)" />
     <Reference Include="DaCard.Server" HintPath="$(DaCardDir)\DaCard.Server.dll" />
     <Reference Include="Microsoft.Data.Sqlite" HintPath="$(DaCardDir)\Microsoft.Data.Sqlite.dll" />
   </ItemGroup>
+  <Target Name="CheckDaCard" BeforeTargets="PrepareForBuild">
+    <GetAssemblyIdentity AssemblyFiles="$(DaCardDir)\DaCard.Server.dll">
+      <Output TaskParameter="Assemblies" ItemName="DaCardIdentity" />
+    </GetAssemblyIdentity>
+    <Error Condition="!$([System.String]::Copy('%(DaCardIdentity.Version)').StartsWith('3.0.'))"
+           Text="TTC 5 requires DaCard 3.0.x. Set DaCardDir to the matching server directory for SPT $(SPTVersion)." />
+  </Target>
 </Project>

@@ -21,7 +21,8 @@ public record Metadata : IModMetadata
     public string Name { get; init; } = "Tushonka Trading Cards";
     public string Author { get; init; } = "Chazut";
     public List<string>? Contributors { get; init; }
-    public SemanticVersioning.Version Version { get; init; } = new("4.0.0");
+    internal static readonly string CurrentVersion = typeof(Metadata).Assembly.GetName().Version!.ToString(3);
+    public SemanticVersioning.Version Version { get; init; } = new(CurrentVersion);
 #if SPT5
     public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
 #else
@@ -29,7 +30,7 @@ public record Metadata : IModMetadata
 #endif
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } =
-        new() { ["com.guro.dacard"] = new("=2.1.0") };
+        new() { ["com.guro.dacard"] = new("~3.0.0") };
     public string? Url { get; init; }
     public string License { get; init; } = "MIT";
     public bool HasPrepatcher { get; init; }
