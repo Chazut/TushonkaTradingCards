@@ -30,6 +30,17 @@
     <Reference Include="DaCard.Server" HintPath="$(DaCardDir)\DaCard.Server.dll" />
     <Reference Include="Microsoft.Data.Sqlite" HintPath="$(DaCardDir)\Microsoft.Data.Sqlite.dll" />
   </ItemGroup>
+  <!-- Forge reads the version literal in the metadata constructor without loading the assembly. -->
+  <Target Name="GenerateTtcVersion" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <TtcVersionFile>$(IntermediateOutputPath)TtcVersion.g.cs</TtcVersionFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(TtcVersionFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="namespace Tushonka { internal static class Build { internal const string Version = &quot;$(Version)&quot;%3B } }" />
+    <ItemGroup>
+      <Compile Include="$(TtcVersionFile)" />
+    </ItemGroup>
+  </Target>
   <Target Name="CheckDaCard" BeforeTargets="PrepareForBuild">
     <GetAssemblyIdentity AssemblyFiles="$(DaCardDir)\DaCard.Server.dll">
       <Output TaskParameter="Assemblies" ItemName="DaCardIdentity" />

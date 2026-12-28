@@ -21,7 +21,7 @@ public record Metadata : IModMetadata
     public string Name { get; init; } = "Tushonka Trading Cards";
     public string Author { get; init; } = "Chazut";
     public List<string>? Contributors { get; init; }
-    internal static readonly string CurrentVersion = typeof(Metadata).Assembly.GetName().Version!.ToString(3);
+    internal const string CurrentVersion = Build.Version;
     public SemanticVersioning.Version Version { get; init; } = new(CurrentVersion);
 #if SPT5
     public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");

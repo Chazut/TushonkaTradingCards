@@ -18,6 +18,16 @@ def require(valid, msg):
         raise ValueError(msg)
 
 
+def check_metadata(dll, line, api, version):
+    # Match complete short .NET user strings. A substring also matches assembly
+    # attributes or the SPT version range when the mod version is computed at runtime.
+    for marker in ('com.chazut.tushonkatradingcards', version, api, 'com.guro.dacard', '~3.0.0'):
+        encoded = marker.encode('utf-16le')
+        require(len(encoded) < 127 and bytes([len(encoded) + 1]) + encoded in dll,
+                f'Missing metadata literal {marker} in the {line} build')
+    require('ttc-probe.txt'.encode('utf-16le') not in dll, f'Test probe in {line} build')
+
+
 def main(root, output):
     version = ET.parse(REPO / 'TTC.Server.csproj').findtext('.//Version')
     catalog = (root / 'catalog.json').read_bytes()
@@ -28,9 +38,7 @@ def main(root, output):
     targets = {}
     for line, api in [('4.1', '~4.1.5'), ('5.0', '~5.0.0')]:
         dll = (REPO / 'bin' / line / 'Release/net10.0' / DLL).read_bytes()
-        for marker in (api, 'com.guro.dacard', '~3.0.0', version):
-            require(marker.encode('utf-16le') in dll, f'Check {marker} in the {line} build')
-        require('ttc-probe.txt'.encode('utf-16le') not in dll, f'Test probe in {line} build')
+        check_metadata(dll, line, api, version)
         targets[line] = dll
 
     (output / 'GitHub').mkdir(parents=True, exist_ok=True)

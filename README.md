@@ -17,11 +17,12 @@ Choose **SPT 4.1.5 or later in the 4.1 series** or **SPT 5.0.x**. Keep the two i
 3. Extract TTC into the **server's SPT folder** containing `SPT_Runtime`. Merge the folders. Keep TTC on the same drive as DaCard.
 4. Check for `[TTC] 600 editions, 5 packs` at server startup. Visit Geek for a binder. TTC loads automatically, so you can skip the Dashboard import.
 
+**Fika on SPT 5** — Install TTC once on the shared server. Use the [updated DaCard 3.0.0 build](https://github.com/Chazut/DaCard/releases/tag/3.0.0) on every client, including the host or headless client. Cards taken from bots and other players keep their artwork, stickers and foil effects.
+
 **Which download do I need?**
 
-- **Fresh install from GitHub** — extract both `TTC-5.0.0-Cards-1-of-2.zip` and `TTC-5.0.0-Cards-2-of-2.zip`, plus **one** server ZIP for your SPT version, `TTC-5.0.0-Server-SPT-4.1.zip` or `TTC-5.0.0-Server-SPT-5.0.zip`. GitHub's automatic source archives omit the artwork.
-- **Full download** — the matching `TTC-5.0.0-SPT-4.1.zip` or `TTC-5.0.0-SPT-5.0.zip` includes the server and all artwork.
-- **Already running TTC 4.0.0 on this installation?** Update DaCard and extract just the matching server ZIP. Keep your catalog, artwork and `settings.json`. The cards, packs and their IDs are unchanged.
+- **Fresh install** — download the full ZIP for [SPT 4.1](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-4.1.zip) or [SPT 5.0](https://ttc-download.chazut.workers.dev/TTC-5.0.0-SPT-5.0.zip). Each includes all the artwork and the server mod.
+- **Already have the TTC 4.0.0 or 5.0.0 artwork?** Use the [SPT 4.1 server update](https://github.com/Chazut/TushonkaTradingCards/releases/download/5.0.0/TTC-5.0.0-Server-SPT-4.1.zip) or [SPT 5.0 server update](https://github.com/Chazut/TushonkaTradingCards/releases/download/5.0.0/TTC-5.0.0-Server-SPT-5.0.zip). Keep your catalog, artwork and settings.
 - **Coming from TTC 3.x?** Back up your profile before removing the old standalone mod. Those items and quests do not carry over.
 
 ## Gallery
